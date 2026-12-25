@@ -1,7 +1,7 @@
 # Production RAG API
 
 Ask questions about a set of documents and get answers that point to the passage they came from.
-Work in progress: the data layer is in place, search and answering come next.
+Work in progress: the data layer, chunking and hybrid search are in place. Answering comes next.
 
 ## Data
 
@@ -20,6 +20,15 @@ The evaluation uses 200 of the 3,591 documents in split 0, picked with a fixed s
 
 Passages are stored as character positions in the document, so every chunking strategy is scored
 against the same target. The ids and positions are in `evalsets/subset-200.json`.
+
+## Chunking and search
+
+Three ways of cutting documents share one interface: fixed 200-word windows with 40 words of overlap,
+paragraph and sentence splits packed up to 200 words, and small-to-big, which searches 60-word pieces but
+returns the 200-word section around them.
+
+Search combines BM25 and dense vectors with reciprocal rank fusion (Cormack et al., 2009). Qdrant holds the
+vectors and the text, and BM25 is rebuilt from it at startup.
 
 ## Setup
 
