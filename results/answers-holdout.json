@@ -1,0 +1,293 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "judge": "gemini-3.5-flash-lite",
+ "summary": {
+  "answerable": 25,
+  "unanswerable": 0,
+  "false_refusals": 0,
+  "correct_refusals": 0,
+  "correct": 25,
+  "supported": 25,
+  "supported_of": 25,
+  "unreadable_verdicts": 0,
+  "citation_precision": 1.0,
+  "token_f1": 0.5603311906712998
+ },
+ "rows": [
+  {
+   "id": "umjggeco-q3",
+   "answerable": true,
+   "answered": true,
+   "answer": "Techbytes Solutions supplies Emma with productivity tools, project management applications, and a custom-developed communication platform. [1]",
+   "judged": true,
+   "correct": true,
+   "supported": true,
+   "citation_precision": 1.0,
+   "token_f1": 0.6206896551724138
+  },
+  {
+   "id": "czmkqpln-q2",
+   "answerable": true,
+   "answered": true,
+   "answer": "Yes, Zenith Innovations Inc. has instituted regular inclusive language training sessions to ensure employees communicate in an inclusive and respectful way. [1]",
+   "judged": true,
+   "correct": true,
+   "supported": true,
+   "citation_precision": 1.0,
+   "token_f1": 0.42857142857142855
+  },
+  {
+   "id": "vpomroum-q5",
+   "answerable": true,
+   "answered": true,
+   "answer": "The eco-friendly version of the game tag was called Climate Change Tag, and it was introduced at Pines Elementary by Coach Robert Delaney [1].",
+   "judged": true,
+   "correct": true,
+   "supported": true,
+   "citation_precision": 1.0,
+   "token_f1": 0.7272727272727273
+  },
+  {
+   "id": "vsrefdmc-q5",
+   "answerable": true,
+   "answered": true,
+   "answer": "French Foreign Minister Jacques Dubois publicly accepted the invitation for dialogue, stating that France recognizes the potential for a fruitful partnership with Atlantis if their sovereignty claims are accurate [1]. He viewed this development as an opportunity for advancement in science, peace, and the understanding of the world [1].",
+   "judged": true,
+   "correct": true,
+   "supported": true,
+   "citation_precision": 1.0,
+   "token_f1": 0.3018867924528302
+  },
+  {
+   "id": "lbxrbtom-q3",
+   "answerable": true,
+   "answered": true,
+   "answer": "Clubs like the \"Mind and Body Wellness Center\" invest in educational seminars and workshops to equip members with the knowledge needed to make informed lifestyle choices [1]. Last October, this center launched a seasonal workshop series titled \"Fuel for Fitness\" to help participants deepen their understanding of the relationship between diet and exercise [1].",
+   "judged": true,
+   "correct": true,
+   "supported": true,
+   "citation_precision": 1.0,
+   "token_f1": 0.3283582089552239
+  },
+  {
+   "id": "nqeqfsfr-q3",
+   "answerable": true,
+   "answered": true,
+   "answer": "The \"Green Ambassadors\" program engages students in hands-on learning experiences where they work on projects such as creating vertical gardens and small-scale hydroponic systems. [1] Through these projects, the program teaches students the importance of sustainability and resourcefulness. [1]",
+   "judged": true,
+   "correct": true,
+   "supported": true,
+   "citation_precision": 1.0,
+   "token_f1": 0.4489795918367347
+  },
+  {
+   "id": "kpgjmuoy-q2",
+   "answerable": true,
+   "answered": true,
+   "answer": "QuickTel used its emergency alert system to notify subscribers within minutes of the power grid failure on December 3rd [1]. This notification contained panic-reducing measures and provided clear instructions on the steps to follow [1].",
+   "judged": true,
+   "correct": true,
+   "supported": true,
+   "citation_precision": 1.0,
+   "token_f1": 0.5454545454545454
+  },
+  {
+   "id": "wpyudgak-q3",
+   "answerable": true,
+   "answered": true,
+   "answer": "Satellite networks offer redundancy, serving as a reliable back-up if ground infrastructure falters [1]. Additionally, low Earth orbit satellite constellations promise higher bandwidth and lower latency to ensure consistent internet service [1].",
+   "judged": true,
+   "correct": true,
+   "supported": true,
+   "citation_precision": 1.0,
+   "token_f1": 0.44
+  },
+  {
+   "id": "wwtlclef-q4",
+   "answerable": true,
+   "answered": true,
+   "answer": "Following the mid-September 2023 bushfire season, Emma and the Eco Warriors initiated a restoration project at Pepperwood Preserve that involved reforestation efforts and the creation of fire-resistant plant barriers. [1]",
+   "judged": true,
+   "correct": true,
+   "supported": true,
+   "citation_precision": 1.0,
+   "token_f1": 0.5405405405405406
+  },
+  {
+   "id": "mzllirrg-q2",
+   "answerable": true,
+   "answered": true,
+   "answer": "Deploying Virtual Private Networks (VPNs) has been a popular strategy to create secure connections to private networks over the internet for remote employees [1].",
+   "judged": true,
+   "correct": true,
+   "supported": true,
+   "citation_precision": 1.0,
+   "token_f1": 0.6
+  },
+  {
+   "id": "yxmbulsz-q3",
+   "answerable": true,
+   "answered": true,
+   "answer": "SecureIt is a cybersecurity firm whose growth was credited to mentorship from cybersecurity veteran Anika Singh [1].",
+   "judged": true,
+   "correct": true,
+   "supported": true,
+   "citation_precision": 1.0,
+   "token_f1": 0.64
+  },
+  {
+   "id": "zuxqjlvw-q1",
+   "answerable": true,
+   "answered": true,
+   "answer": "Dr. Emilia Vasquez's team utilized laser scanning and drones as part of their digital documentation method to create a precise 3D model of the inn [1].",
+   "judged": true,
+   "correct": true,
+   "supported": true,
+   "citation_precision": 1.0,
+   "token_f1": 0.5
+  },
+  {
+   "id": "ywroljww-q3",
+   "answerable": true,
+   "answered": true,
+   "answer": "Clearview Analytics ensures remote training is interactive through live Q&As, hands-on virtual workshops, and collaborative projects that mirror in-person camaraderie. [1]",
+   "judged": true,
+   "correct": true,
+   "supported": true,
+   "citation_precision": 1.0,
+   "token_f1": 0.6857142857142857
+  },
+  {
+   "id": "vfdcaweo-q4",
+   "answerable": true,
+   "answered": true,
+   "answer": "The founders of Clean Energy Mobility recognized that scale would require powerful alliances and subsequently entered into strategic partnerships with local businesses and government bodies [1]. These partnerships were formed by conducting focused market research to identify potential partners aligned with the startup's mission [1].",
+   "judged": true,
+   "correct": true,
+   "supported": true,
+   "citation_precision": 1.0,
+   "token_f1": 0.5084745762711864
+  },
+  {
+   "id": "kuyvnglm-q2",
+   "answerable": true,
+   "answered": true,
+   "answer": "Rosaleen Martin is a culinary historian who stated that family recipes embody history, heritage, personal narratives, cultural customs, and deep-seated familial values [1].",
+   "judged": true,
+   "correct": true,
+   "supported": true,
+   "citation_precision": 1.0,
+   "token_f1": 0.8571428571428571
+  },
+  {
+   "id": "dourdkhv-q5",
+   "answerable": true,
+   "answered": true,
+   "answer": "Angel investor Christina Yang notes that investors are continuously searching for the next innovative technology [1]. She also points out that tech startups demonstrating clear application and scalability of emerging technologies like AI and blockchain are particularly attractive to investors [1].",
+   "judged": true,
+   "correct": true,
+   "supported": true,
+   "citation_precision": 1.0,
+   "token_f1": 0.43137254901960786
+  },
+  {
+   "id": "udwctkhr-q1",
+   "answerable": true,
+   "answered": true,
+   "answer": "The \"Together We Educate\" initiative at Jefferson Elementary was launched to transform education into a partnership among schools, parents, and community members. [1]",
+   "judged": true,
+   "correct": true,
+   "supported": true,
+   "citation_precision": 1.0,
+   "token_f1": 0.45161290322580644
+  },
+  {
+   "id": "atxskxsw-q1",
+   "answerable": true,
+   "answered": true,
+   "answer": "Jane Smith revealed that the average resident in over 70% of cities worldwide spends more than one-third of their income on rent or mortgage alone [1]. Financial experts label this figure as unsustainable [1].",
+   "judged": true,
+   "correct": true,
+   "supported": true,
+   "citation_precision": 1.0,
+   "token_f1": 0.8518518518518519
+  },
+  {
+   "id": "lidtpduy-q1",
+   "answerable": true,
+   "answered": true,
+   "answer": "Julia Hernandez is known as the recent chairperson of the Springfield Democratic Committee. [1]",
+   "judged": true,
+   "correct": true,
+   "supported": true,
+   "citation_precision": 1.0,
+   "token_f1": 0.9
+  },
+  {
+   "id": "vpomroum-q1",
+   "answerable": true,
+   "answered": true,
+   "answer": "On October 10, 2023, PE teacher Mike \"Marathon\" Johnson planned the Green Marathon, which was a fun run with environmental science stations dotted along the course. [1]",
+   "judged": true,
+   "correct": true,
+   "supported": true,
+   "citation_precision": 1.0,
+   "token_f1": 0.5294117647058824
+  },
+  {
+   "id": "kuggcktz-q1",
+   "answerable": true,
+   "answered": true,
+   "answer": "The 'Streets to Service' program was established to bring police officers and young people together through community service. [1] This outreach was proposed because the neighborhood youth often lacked positive interactions with law enforcement. [1]",
+   "judged": true,
+   "correct": true,
+   "supported": true,
+   "citation_precision": 1.0,
+   "token_f1": 0.4878048780487805
+  },
+  {
+   "id": "yhrujahu-q3",
+   "answerable": true,
+   "answered": true,
+   "answer": "Many of Michael Thompson's athletes noticed considerable improvements in their running times after incorporating regular cycling sessions into their routine [1].",
+   "judged": true,
+   "correct": true,
+   "supported": true,
+   "citation_precision": 1.0,
+   "token_f1": 0.6
+  },
+  {
+   "id": "nxindfzy-q2",
+   "answerable": true,
+   "answered": true,
+   "answer": "According to Albert Franklin, CEO of Franklin Innovations, partnerships are comparable to marriages where you commit because the other party fills your gaps, complements you, and shares your future aspirations [1].",
+   "judged": true,
+   "correct": true,
+   "supported": true,
+   "citation_precision": 1.0,
+   "token_f1": 0.425531914893617
+  },
+  {
+   "id": "ntzfsxfj-q2",
+   "answerable": true,
+   "answered": true,
+   "answer": "Sporting activities are acknowledged for reducing stress, combating depression, and promoting a sense of well-being [1].",
+   "judged": true,
+   "correct": true,
+   "supported": true,
+   "citation_precision": 1.0,
+   "token_f1": 0.782608695652174
+  },
+  {
+   "id": "cyruqukd-q1",
+   "answerable": true,
+   "answered": true,
+   "answer": "The interview with Susan Moretti and David Liu took place on October 15, 2023 [1].",
+   "judged": true,
+   "correct": true,
+   "supported": true,
+   "citation_precision": 1.0,
+   "token_f1": 0.375
+  }
+ ]
+}

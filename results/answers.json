@@ -1,0 +1,1038 @@
+{
+ "model": "gemini-3.5-flash-lite",
+ "judge": "gemini-3.5-flash-lite",
+ "summary": {
+  "answerable": 80,
+  "unanswerable": 20,
+  "false_refusals": 2,
+  "correct_refusals": 10,
+  "correct": 77,
+  "supported": 86,
+  "supported_of": 88,
+  "unreadable_verdicts": 0,
+  "citation_precision": 0.9262820512820513,
+  "token_f1": 0.4967982698275038
+ },
+ "rows": [
+  {
+   "id": "vofoeenx-q2",
+   "answerable": true,
+   "answered": true,
+   "answer": "Dr. Angela Burns published a seminal work on October 5, 2023, that emphasizes the importance of public awareness as a critical first step in recognizing and educating others about symptoms of cognitive decline and mental health in the elderly [1].",
+   "judged": true,
+   "correct": true,
+   "supported": true,
+   "citation_precision": 1.0,
+   "token_f1": 0.47058823529411764
+  },
+  {
+   "id": "udjccgbw-q1",
+   "answerable": true,
+   "answered": true,
+   "answer": "As of September 1, 2023, education systems around the globe have experienced a significant transformation driven by the focus on lifelong learning and opening doors for adult learners. [1] Additionally, there has been a pronounced shift in how communities approach education, extending it into community-based facilities known as Community Learning Centers. [2]",
+   "judged": true,
+   "correct": true,
+   "supported": true,
+   "citation_precision": 0.5,
+   "token_f1": 0.38095238095238093
+  },
+  {
+   "id": "hmjaiqdx-q2",
+   "answerable": true,
+   "answered": true,
+   "answer": "Dr. Maria Gonzales is a pioneering advocate for equal-opportunity tech education who has worked in grassroots community tech movements for over a decade [1]. She also heads TechFutures, an initiative launched in Silicon Valley to pair tech professionals with at-risk youth for guidance and hands-on learning in the tech field [1].",
+   "judged": true,
+   "correct": true,
+   "supported": true,
+   "citation_precision": 1.0,
+   "token_f1": 0.6363636363636364
+  },
+  {
+   "id": "djitokvk-q2",
+   "answerable": true,
+   "answered": true,
+   "answer": "The chefs mentioned as examples of practicing zero-waste cooking are Emilio Garcia from Barcelona, Aisha Sullivan from New Orleans, Amar Shah, Sandra Lee from San Francisco, Hiroshi Yamamoto in Kyoto, Roberto Flores in Mexico City, and Nadine Brown in Johannesburg [1] [2] [3] [4].",
+   "judged": true,
+   "correct": true,
+   "supported": true,
+   "citation_precision": 0.25,
+   "token_f1": 0.5
+  },
+  {
+   "id": "aerkthlq-q1",
+   "answerable": true,
+   "answered": false,
+   "answer": "The documents don't answer this."
+  },
+  {
+   "id": "crwgqvnq-q1",
+   "answerable": true,
+   "answered": true,
+   "answer": "The Jefferson City Jaguars held a 24-hour digital donation marathon on October 15th that surpassed expectations by bringing in upwards of $10,000 [1].",
+   "judged": true,
+   "correct": true,
+   "supported": true,
+   "citation_precision": 1.0,
+   "token_f1": 0.16666666666666666
+  },
+  {
+   "id": "iknzolms-q3",
+   "answerable": true,
+   "answered": true,
+   "answer": "The 'Eco-Clean Initiative' is a high-tech waste collection and processing system implemented in Metropola [1]. It uses a network of waste sensors and sorting facilities powered by machine learning algorithms to detect trash bin fill levels and automatically separate recyclable materials [1].",
+   "judged": true,
+   "correct": true,
+   "supported": true,
+   "citation_precision": 1.0,
+   "token_f1": 0.5964912280701754
+  },
+  {
+   "id": "qxsibjhv-q4",
+   "answerable": true,
+   "answered": true,
+   "answer": "The \"Health For All\" program addresses social determinants by tackling food insecurity, providing mental health support, and creating linkages to social services [1]. Additionally, the program deploys mobile health units to remote areas and uses health education campaigns tailored to local languages and cultures to address barriers [2].",
+   "judged": true,
+   "correct": true,
+   "supported": true,
+   "citation_precision": 0.5,
+   "token_f1": 0.5217391304347826
+  },
+  {
+   "id": "vbiwnxtb-q4",
+   "answerable": true,
+   "answered": true,
+   "answer": "Aligning regional recipes with the seasons allows them to serve as a base for seasonal menus while preserving local food culture [1]. Additionally, considering their components and substituting out-of-season ingredients with those currently peaking helps adapt these recipes throughout the year [1].",
+   "judged": true,
+   "correct": true,
+   "supported": true,
+   "citation_precision": 1.0,
+   "token_f1": 0.32142857142857145
+  },
+  {
+   "id": "vpomroum-q3",
+   "answerable": true,
+   "answered": true,
+   "answer": "The Eco Obstacle Course at Oakwood Junior High promotes environmental awareness by having each section embody an environmental challenge, such as deforestation or pollution, which students physically tackle through tasks like climbing over a mountain of recycled materials or crawling through a forest of planted saplings. [1]",
+   "judged": true,
+   "correct": true,
+   "supported": true,
+   "citation_precision": 1.0,
+   "token_f1": 0.36666666666666664
+  },
+  {
+   "id": "gecmeyqv-q1",
+   "answerable": true,
+   "answered": true,
+   "answer": "The Civic Engagement Research Group discovered a 33% increase in online civic-related activities among young adults compared to the previous year [1].",
+   "judged": true,
+   "correct": true,
+   "supported": true,
+   "citation_precision": 1.0,
+   "token_f1": 0.10526315789473684
+  },
+  {
+   "id": "rqwuuyzh-q3",
+   "answerable": true,
+   "answered": true,
+   "answer": "Educational drives led by former player-turned-educator Linda Roberts have increased literacy rates as well as high school graduation rates in the community since September 2005 [1].",
+   "judged": true,
+   "correct": true,
+   "supported": true,
+   "citation_precision": 1.0,
+   "token_f1": 0.5142857142857142
+  },
+  {
+   "id": "kivrfpqo-q1",
+   "answerable": true,
+   "answered": true,
+   "answer": "The author attended a seminar in Tokyo discussing modern reinterpretations of legendary characters on October 18, 2023 [1].",
+   "judged": true,
+   "correct": true,
+   "supported": true,
+   "citation_precision": 1.0,
+   "token_f1": 0.3333333333333333
+  },
+  {
+   "id": "dourdkhv-q1",
+   "answerable": true,
+   "answered": true,
+   "answer": "Jesse McElroy explains that blockchain can be used to create tamper-proof transaction records, which are invaluable for fields such as healthcare, finance, and supply chain management. [1]",
+   "judged": true,
+   "correct": true,
+   "supported": true,
+   "citation_precision": 1.0,
+   "token_f1": 0.375
+  },
+  {
+   "id": "zleemmyt-q5",
+   "answerable": true,
+   "answered": true,
+   "answer": "Sophie Zhang noted that organizations which regularly revisit and adjust their strategies based on impact findings tend to create more sustained and significant outcomes [1].",
+   "judged": true,
+   "correct": true,
+   "supported": true,
+   "citation_precision": 1.0,
+   "token_f1": 0.6222222222222222
+  },
+  {
+   "id": "zleemmyt-q3",
+   "answerable": true,
+   "answered": true,
+   "answer": "At the Global Impact Summit, Juan Diego Garc\u00eda emphasized that choosing the right Key Performance Indicators (KPIs) is critical for meaningful impact measurement [1].",
+   "judged": true,
+   "correct": true,
+   "supported": true,
+   "citation_precision": 1.0,
+   "token_f1": 0.8
+  },
+  {
+   "id": "djitokvk-q1",
+   "answerable": true,
+   "answered": true,
+   "answer": "The zero-waste cooking movement minimizes food waste and champions the full utilization of ingredients, which fosters a deeper appreciation for local produce and traditional cooking methods. [1] Additionally, it addresses a global crisis of food waste through local action and preserves culinary heritage while tackling a critical environmental issue [2] [3].",
+   "judged": true,
+   "correct": true,
+   "supported": true,
+   "citation_precision": 0.3333333333333333,
+   "token_f1": 0.32786885245901637
+  },
+  {
+   "id": "qdchcdbt-q2",
+   "answerable": true,
+   "answered": true,
+   "answer": "Alexandra Kovacs and Finnegan Yue are the two artists featured in the 'Art of the Streets' exhibition on November 18, 2023 [1].",
+   "judged": true,
+   "correct": true,
+   "supported": true,
+   "citation_precision": 1.0,
+   "token_f1": 0.43478260869565216
+  },
+  {
+   "id": "rqwuuyzh-q4",
+   "answerable": true,
+   "answered": true,
+   "answer": "Maria Gonzalez achieved a significant milestone in September 2018 when she became the youngest female player to score a triple-double in a league game [1].",
+   "judged": true,
+   "correct": true,
+   "supported": true,
+   "citation_precision": 1.0,
+   "token_f1": 0.6
+  },
+  {
+   "id": "lwibpvxh-q4",
+   "answerable": true,
+   "answered": true,
+   "answer": "Based on a survey conducted by the City Parks Association in December 2023, 87% of parents and guardians felt that playgrounds were essential for fostering social connections among families. [1]",
+   "judged": true,
+   "correct": true,
+   "supported": true,
+   "citation_precision": 1.0,
+   "token_f1": 0.5853658536585366
+  },
+  {
+   "id": "zuxqjlvw-q3",
+   "answerable": true,
+   "answered": true,
+   "answer": "Drones provided a bird's-eye view of areas that were previously inaccessible to human surveyors during aerial inspections. [1] Additionally, these drones were able to detect structural vulnerabilities without the need for risky scaffolding, which reduced the time and cost associated with traditional methods. [1] Furthermore, drones equipped with thermal imaging helped identify moisture intrusion within the building's fabric. [1]",
+   "judged": true,
+   "correct": true,
+   "supported": true,
+   "citation_precision": 1.0,
+   "token_f1": 0.4411764705882353
+  },
+  {
+   "id": "biwqyyqd-q1",
+   "answerable": true,
+   "answered": true,
+   "answer": "Dr. Elaine Marcus unveiled a comprehensive strategy to double the investment in cybersecurity R&D over the next five years. [1]",
+   "judged": true,
+   "correct": true,
+   "supported": true,
+   "citation_precision": 1.0,
+   "token_f1": 0.9333333333333333
+  },
+  {
+   "id": "ezvlsqgv-q3",
+   "answerable": true,
+   "answered": true,
+   "answer": "Sarah Jensen faced hurdles while navigating through blacked-out streets because traffic lights had ceased to function, which caused every journey to the hospital to be fraught with added danger [1].",
+   "judged": true,
+   "correct": true,
+   "supported": true,
+   "citation_precision": 1.0,
+   "token_f1": 0.4
+  },
+  {
+   "id": "dlenfecx-q3",
+   "answerable": true,
+   "answered": true,
+   "answer": "In the biblical context, the Nephilim are described as heroes of old and men of renown [1].",
+   "judged": true,
+   "correct": true,
+   "supported": true,
+   "citation_precision": 1.0,
+   "token_f1": 0.6
+  },
+  {
+   "id": "vbiwnxtb-q5",
+   "answerable": true,
+   "answered": true,
+   "answer": "Dietitian Michaela Tran points out that choosing a plant-forward seasonal menu can contribute to a healthier planet by conserving resources and reducing greenhouse gas emissions linked to meat production. [1]",
+   "judged": true,
+   "correct": true,
+   "supported": true,
+   "citation_precision": 1.0,
+   "token_f1": 0.5909090909090909
+  },
+  {
+   "id": "lbogdyvx-q1",
+   "answerable": true,
+   "answered": true,
+   "answer": "The highlight of the \"Clambake on the Coast\" festival was the Great Clam Cook-Off, where local chefs competed to create the most innovative clam dish. [1]",
+   "judged": true,
+   "correct": true,
+   "supported": true,
+   "citation_precision": 1.0,
+   "token_f1": 0.4
+  },
+  {
+   "id": "ncvtkfzw-q3",
+   "answerable": true,
+   "answered": true,
+   "answer": "Samuel Diaz observed that some species once common in the southern parts of the state are becoming more frequent in the local area as they seek new habitats that fit their climate preferences. [1]",
+   "judged": true,
+   "correct": true,
+   "supported": true,
+   "citation_precision": 1.0,
+   "token_f1": 0.46808510638297873
+  },
+  {
+   "id": "kivrfpqo-q4",
+   "answerable": true,
+   "answered": true,
+   "answer": "Hybrid figures that blend the hero and the trickster embody the complexity of human nature by carrying the attributes of both archetypes [1].",
+   "judged": true,
+   "correct": false,
+   "supported": false,
+   "citation_precision": 1.0,
+   "token_f1": 0.08695652173913043
+  },
+  {
+   "id": "mmclpzqe-q4",
+   "answerable": true,
+   "answered": true,
+   "answer": "Nature spirits serve as symbols of justice and retribution in moral tales that highlight virtues like humility, stewardship, and reciprocity [1]. They warn people to respect natural forces, such as a river, or else face the consequences [1].",
+   "judged": true,
+   "correct": true,
+   "supported": true,
+   "citation_precision": 1.0,
+   "token_f1": 0.6428571428571429
+  },
+  {
+   "id": "xuqwneao-q5",
+   "answerable": true,
+   "answered": true,
+   "answer": "Laura Higgs stresses that customers need to feel assured that their data is safe and used ethically. [1] She also emphasizes the importance for SMEs to maintain transparency in their data practices. [1]",
+   "judged": true,
+   "correct": true,
+   "supported": true,
+   "citation_precision": 1.0,
+   "token_f1": 0.723404255319149
+  },
+  {
+   "id": "hmjaiqdx-q3",
+   "answerable": true,
+   "answered": true,
+   "answer": "TechFutures pairs tech professionals with at-risk youth to offer guidance, hands-on learning experiences, and one-on-one mentorship that serves as a stable presence and inspires them [1] [2]. Mentors also work with participants bi-weekly to develop important soft skills, including teamwork, communication, and problem-solving [2].",
+   "judged": true,
+   "correct": true,
+   "supported": true,
+   "citation_precision": 0.5,
+   "token_f1": 0.3728813559322034
+  },
+  {
+   "id": "hmjaiqdx-q1",
+   "answerable": true,
+   "answered": true,
+   "answer": "Launched in Silicon Valley, TechFutures aims to bridge the digital divide by pairing tech professionals with at-risk youth to offer guidance and hands-on learning experiences in the tech field. [1]",
+   "judged": true,
+   "correct": true,
+   "supported": true,
+   "citation_precision": 1.0,
+   "token_f1": 0.6818181818181818
+  },
+  {
+   "id": "gecmeyqv-q2",
+   "answerable": true,
+   "answered": true,
+   "answer": "Environmentalist Maria Sanchez launched the 'Save the Greenbelt' campaign, which reached over 500,000 people on Facebook within its first week [1].",
+   "judged": true,
+   "correct": true,
+   "supported": true,
+   "citation_precision": 1.0,
+   "token_f1": 0.7586206896551724
+  },
+  {
+   "id": "vbiwnxtb-q2",
+   "answerable": true,
+   "answered": true,
+   "answer": "Chef Marcus Williams recommends transitioning your menu gradually by introducing a few seasonal dishes as new produce arrives to create excitement for diners [1].",
+   "judged": true,
+   "correct": true,
+   "supported": true,
+   "citation_precision": 1.0,
+   "token_f1": 0.5555555555555556
+  },
+  {
+   "id": "xkgxmlwp-q5",
+   "answerable": true,
+   "answered": true,
+   "answer": "The Hub integrates cutting-edge office technology within a defunct printing press on Jefferson Avenue, creating a facility that blends a historic area with modern innovation [1]. Additionally, its co-working space attracts a cosmopolitan crowd that shares cultural insights and business experiences [2].",
+   "judged": true,
+   "correct": true,
+   "supported": true,
+   "citation_precision": 0.5,
+   "token_f1": 0.2553191489361702
+  },
+  {
+   "id": "kvbnkgcy-q1",
+   "answerable": true,
+   "answered": true,
+   "answer": "Dr. Angela Richardson highlighted omega-3 fatty acids, B vitamins, iron, zinc, and magnesium as key nutrients crucial for brain health [1].",
+   "judged": true,
+   "correct": true,
+   "supported": true,
+   "citation_precision": 1.0,
+   "token_f1": 0.6206896551724138
+  },
+  {
+   "id": "yfqbxaim-q4",
+   "answerable": true,
+   "answered": true,
+   "answer": "Following a series of cyber-attacks in November 2023, the Federal Cybersecurity Agency, led by Director Alexander Moore, launched a cooperative initiative [1]. Director Moore noted that pooling their expertise and intelligence helps strengthen their collective defense against cyber threats [1].",
+   "judged": true,
+   "correct": true,
+   "supported": true,
+   "citation_precision": 1.0,
+   "token_f1": 0.3673469387755102
+  },
+  {
+   "id": "hkbclrxd-q3",
+   "answerable": true,
+   "answered": true,
+   "answer": "The interactive online community 'Tech Systers' provides a space where women in tech can share, collaborate, and find support [1]. It achieves this through a mix of virtual meetups, discussion panels, and collaborative projects [1].",
+   "judged": true,
+   "correct": true,
+   "supported": true,
+   "citation_precision": 1.0,
+   "token_f1": 0.358974358974359
+  },
+  {
+   "id": "qjegceft-q5",
+   "answerable": true,
+   "answered": false,
+   "answer": "The documents don't answer this."
+  },
+  {
+   "id": "shwlwdii-q2",
+   "answerable": true,
+   "answered": true,
+   "answer": "Sara Jenkins created an educational app named 'LearnSmart', and her detailed business plan played a significant role in securing early investment [1].",
+   "judged": true,
+   "correct": true,
+   "supported": true,
+   "citation_precision": 1.0,
+   "token_f1": 0.4444444444444444
+  },
+  {
+   "id": "dfttkfih-q2",
+   "answerable": true,
+   "answered": true,
+   "answer": "The renowned judges mentioned for the Future Chefs Regional Showdown are Isabella Gomez and Michael Chen. [1]",
+   "judged": true,
+   "correct": true,
+   "supported": true,
+   "citation_precision": 1.0,
+   "token_f1": 0.5263157894736842
+  },
+  {
+   "id": "umjggeco-q2",
+   "answerable": true,
+   "answered": true,
+   "answer": "Techbytes Solutions encourages remote workers to have a minimum internet speed, which is often supported by a partially reimbursed broadband plan [1]. Additionally, the company provides guidelines for setting up a secure home network and making VPN access easy [1].",
+   "judged": true,
+   "correct": true,
+   "supported": true,
+   "citation_precision": 1.0,
+   "token_f1": 0.5098039215686274
+  },
+  {
+   "id": "lhhyhitz-q2",
+   "answerable": true,
+   "answered": true,
+   "answer": "Susan Valdez is a 40-year-old career switcher who could learn coding in six months at the Carter Innovation Hub [1].",
+   "judged": true,
+   "correct": true,
+   "supported": true,
+   "citation_precision": 1.0,
+   "token_f1": 0.8666666666666667
+  },
+  {
+   "id": "kivrfpqo-q5",
+   "answerable": true,
+   "answered": true,
+   "answer": "The document primarily explores the dual narratives and enduring legacies of the legendary hero and the wily trickster, reflecting the versatile facets of human experience and a dance between valor and cunning. [1]",
+   "judged": true,
+   "correct": true,
+   "supported": true,
+   "citation_precision": 1.0,
+   "token_f1": 0.32432432432432434
+  },
+  {
+   "id": "yivbakqx-q1",
+   "answerable": true,
+   "answered": true,
+   "answer": "According to Jonathan Chase, adaptive reuse involves keeping the story of a building alive while ensuring the space serves a contemporary purpose through functional spaces that pay homage to their origins [1]. The process often begins with a deep understanding of the building's historical context, determining non-negotiable historical features, and thoughtfully introducing contemporary design elements around them [2] [3].",
+   "judged": true,
+   "correct": true,
+   "supported": true,
+   "citation_precision": 0.6666666666666666,
+   "token_f1": 0.2727272727272727
+  },
+  {
+   "id": "wajxqzkp-q2",
+   "answerable": true,
+   "answered": true,
+   "answer": "David Thompson stated that e-commerce platforms have the unique advantages of being open 24/7 and reachable from anywhere without the need to worry about closing times or leaving the house [1].",
+   "judged": true,
+   "correct": true,
+   "supported": true,
+   "citation_precision": 1.0,
+   "token_f1": 0.6792452830188679
+  },
+  {
+   "id": "memygzap-q3",
+   "answerable": true,
+   "answered": true,
+   "answer": "Susan O'Connell, a high school art teacher from Jefferson High, launched a program that paired her students with peers in Venice for international art and cultural exchange [1]. Through virtual workshops, the students explored Renaissance art, examining its influences, techniques, and continued relevance, while also co-creating a digital fresco [1].",
+   "judged": true,
+   "correct": true,
+   "supported": true,
+   "citation_precision": 1.0,
+   "token_f1": 0.5846153846153846
+  },
+  {
+   "id": "xdlihuno-q1",
+   "answerable": true,
+   "answered": true,
+   "answer": "Post-September 1, 2023, communities shifted their approach to education by increasingly relying on community learning centers to offer enrichment programs and bridge the gap between school resources and community assets [1]. Additionally, schools transitioned from traditional education models to ones that embrace global citizenship, multicultural awareness, and modern global education trends [2].",
+   "judged": true,
+   "correct": true,
+   "supported": true,
+   "citation_precision": 0.5,
+   "token_f1": 0.2318840579710145
+  },
+  {
+   "id": "lyakivfr-q3",
+   "answerable": true,
+   "answered": true,
+   "answer": "Investigative journalist Michael Chen uncovered that certain health apps were gathering more information than necessary and sharing it with analytics firms and ad networks [1].",
+   "judged": true,
+   "correct": true,
+   "supported": true,
+   "citation_precision": 1.0,
+   "token_f1": 0.7727272727272727
+  },
+  {
+   "id": "zogbnnzh-q1",
+   "answerable": true,
+   "answered": true,
+   "answer": "In response to the wildfires, the Los Angeles Fire Department quickly undertook search and rescue operations with assistance from volunteers to save lives and protect property. [1]",
+   "judged": true,
+   "correct": true,
+   "supported": true,
+   "citation_precision": 1.0,
+   "token_f1": 0.5853658536585366
+  },
+  {
+   "id": "zpwzhqhv-q1",
+   "answerable": true,
+   "answered": true,
+   "answer": "In the context of neighborhood revitalization, public-private partnerships (PPPs) are collaborations between public and private sectors designed to achieve shared objectives in areas such as infrastructure, housing, or community services [1]. These arrangements can range from simple contractual agreements to complex joint ventures [1].",
+   "judged": true,
+   "correct": true,
+   "supported": true,
+   "citation_precision": 1.0,
+   "token_f1": 0.6470588235294118
+  },
+  {
+   "id": "almaqkkg-q1",
+   "answerable": true,
+   "answered": true,
+   "answer": "Michael Anderson highlighted that tasks which would take a traditional computer millennia to crack could be done by a quantum computer in hours or even minutes. [1]",
+   "judged": true,
+   "correct": true,
+   "supported": true,
+   "citation_precision": 1.0,
+   "token_f1": 0.4444444444444444
+  },
+  {
+   "id": "mchtrhub-q3",
+   "answerable": true,
+   "answered": true,
+   "answer": "The objective of the \"MoveSmart Youth\" initiative is to teach children how to move efficiently and safely in various athletic contexts while providing fundamentals of movement that support physical activity for life [1].",
+   "judged": true,
+   "correct": true,
+   "supported": true,
+   "citation_precision": 1.0,
+   "token_f1": 0.4
+  },
+  {
+   "id": "dxzjaocx-q2",
+   "answerable": true,
+   "answered": true,
+   "answer": "Blooms4U experienced a 20% reduction in spoilage within the first three months of using IoT sensors [1].",
+   "judged": true,
+   "correct": true,
+   "supported": true,
+   "citation_precision": 1.0,
+   "token_f1": 0.25
+  },
+  {
+   "id": "zdfhtxel-q5",
+   "answerable": true,
+   "answered": true,
+   "answer": "Government regulations and standards have a crucial role to play in ensuring that urban infrastructures are not only smart but secure [1].",
+   "judged": true,
+   "correct": true,
+   "supported": true,
+   "citation_precision": 1.0,
+   "token_f1": 0.7894736842105263
+  },
+  {
+   "id": "bwpcaaaj-q2",
+   "answerable": true,
+   "answered": true,
+   "answer": "The Elementary and Secondary Education Act of 1965, introduced during President Lyndon B. Johnson's administration, marked a watershed moment by directing federal dollars into local schools, particularly those serving low-income students [1].",
+   "judged": true,
+   "correct": true,
+   "supported": true,
+   "citation_precision": 1.0,
+   "token_f1": 0.3888888888888889
+  },
+  {
+   "id": "yivbakqx-q4",
+   "answerable": true,
+   "answered": true,
+   "answer": "Local community involvement can save a building from being demolished, as local outcry often prevents the wrecking ball. [1] Additionally, the community breathes life into these projects because they are the ones who will ultimately use the space, making their input invaluable. [1]",
+   "judged": true,
+   "correct": true,
+   "supported": true,
+   "citation_precision": 1.0,
+   "token_f1": 0.3793103448275862
+  },
+  {
+   "id": "qjegceft-q2",
+   "answerable": true,
+   "answered": true,
+   "answer": "By integrating online platforms, Community Learning Centers have expanded beyond local hubs to become nodes in a global network that reach a much wider audience [1]. Specifically, digital literacy programs initiated by these centers over the past two years have successfully reduced barriers for the elderly and economically disadvantaged segments of the community [1].",
+   "judged": true,
+   "correct": true,
+   "supported": true,
+   "citation_precision": 1.0,
+   "token_f1": 0.2727272727272727
+  },
+  {
+   "id": "fusjvebr-q3",
+   "answerable": true,
+   "answered": true,
+   "answer": "Sweet Innovations benefited from flatter organizational structures that enabled quicker responsiveness to market changes [1]. This fast decision-making process helped the family-owned bakery introduce timely seasonal products and adapt its marketing strategy rapidly [1].",
+   "judged": true,
+   "correct": true,
+   "supported": true,
+   "citation_precision": 1.0,
+   "token_f1": 0.5
+  },
+  {
+   "id": "ksbflvcy-q1",
+   "answerable": true,
+   "answered": true,
+   "answer": "Emily Carter was forced to pause and reflect on her lifestyle and health due to a health scare that occurred on the morning of September 18, 2023 [1].",
+   "judged": true,
+   "correct": true,
+   "supported": true,
+   "citation_precision": 0.0,
+   "token_f1": 0.3076923076923077
+  },
+  {
+   "id": "imecprwb-q3",
+   "answerable": true,
+   "answered": true,
+   "answer": "Kelly Sanchez incorporates a thin sliver of spinach perfectly concealed within a whole grain tortilla along with turkey slices and cheese [1].",
+   "judged": true,
+   "correct": true,
+   "supported": true,
+   "citation_precision": 1.0,
+   "token_f1": 0.6451612903225806
+  },
+  {
+   "id": "wajxqzkp-q5",
+   "answerable": true,
+   "answered": true,
+   "answer": "Jamie Faulkner observed that social media platforms can serve as digital community squares [1]. Furthermore, Faulkner noted that social media functions not merely to reach consumers, but to build a space where locals and local businesses can connect in ways they might not within a physical store [1].",
+   "judged": true,
+   "correct": true,
+   "supported": true,
+   "citation_precision": 1.0,
+   "token_f1": 0.6666666666666666
+  },
+  {
+   "id": "zdzpuidk-q5",
+   "answerable": true,
+   "answered": true,
+   "answer": "While networking and representing InnoTech Dynamics, employees are required to abide by the company's code of conduct [1]. Maintaining the integrity and values of the brand is crucial because employee behavior and professionalism reflect directly on InnoTech Dynamics [1].",
+   "judged": true,
+   "correct": true,
+   "supported": true,
+   "citation_precision": 1.0,
+   "token_f1": 0.5882352941176471
+  },
+  {
+   "id": "azpqilse-q1",
+   "answerable": true,
+   "answered": true,
+   "answer": "Dr. Emily Watson asserts that sacred sites function as anchors that connect the tangible and the spiritual, providing a glimpse into the boundless imaginations of our ancestors. [1]",
+   "judged": true,
+   "correct": true,
+   "supported": true,
+   "citation_precision": 1.0,
+   "token_f1": 0.6153846153846154
+  },
+  {
+   "id": "yhrujahu-q4",
+   "answerable": true,
+   "answered": true,
+   "answer": "Collegiate swimmer Annie Kim added yoga to her weekly swims to remarkably elevate her stroke efficiency and keep her flexibility and core strength in check. [1]",
+   "judged": true,
+   "correct": true,
+   "supported": true,
+   "citation_precision": 1.0,
+   "token_f1": 0.5365853658536586
+  },
+  {
+   "id": "nqeqfsfr-q2",
+   "answerable": true,
+   "answered": true,
+   "answer": "The primary aim of the Solar Unity project led by Marcus Yi was to reduce the town's reliance on fossil fuels. [1]",
+   "judged": true,
+   "correct": true,
+   "supported": true,
+   "citation_precision": 1.0,
+   "token_f1": 0.7142857142857143
+  },
+  {
+   "id": "yxmbulsz-q2",
+   "answerable": true,
+   "answered": true,
+   "answer": "The fashion-tech startup 'EcoThreadz' introduced a revolutionary line of eco-friendly fabrics made from reclaimed materials. [1] This innovation featured a carbon-neutral manufacturing approach that had a significant impact on the textile industry. [1]",
+   "judged": true,
+   "correct": true,
+   "supported": true,
+   "citation_precision": 1.0,
+   "token_f1": 0.5
+  },
+  {
+   "id": "hmwhjnqp-q3",
+   "answerable": true,
+   "answered": true,
+   "answer": "At Crimson River College, an 'I've never played but I want to try' league has been growing in popularity to help new athletes take their first steps into sports [1].",
+   "judged": true,
+   "correct": true,
+   "supported": true,
+   "citation_precision": 1.0,
+   "token_f1": 0.4864864864864865
+  },
+  {
+   "id": "mzllirrg-q4",
+   "answerable": true,
+   "answered": true,
+   "answer": "Regular training sessions on recognizing and responding to phishing attempts, password hygiene, and the proper use of company resources are considered non-negotiable components by the HR Director of Nimbus Enterprises [1].",
+   "judged": true,
+   "correct": true,
+   "supported": true,
+   "citation_precision": 1.0,
+   "token_f1": 0.38095238095238093
+  },
+  {
+   "id": "lqkgjzbm-q1",
+   "answerable": true,
+   "answered": true,
+   "answer": "According to the provided documents, Midsummer\u2019s Eve is marked on the 23rd of June, 2024 [1] [2].",
+   "judged": true,
+   "correct": true,
+   "supported": true,
+   "citation_precision": 0.5,
+   "token_f1": 0.7619047619047619
+  },
+  {
+   "id": "mubppbzv-q4",
+   "answerable": true,
+   "answered": true,
+   "answer": "On October 1, 2023, a leading educational software provider announced a data breach that affected over 10,000 students across five states. [1]",
+   "judged": true,
+   "correct": true,
+   "supported": true,
+   "citation_precision": 1.0,
+   "token_f1": 0.4
+  },
+  {
+   "id": "qcxbpzxu-q1",
+   "answerable": true,
+   "answered": true,
+   "answer": "The major internet outage on the East Coast of the United States on October 14, 2023, was caused by a Distributed Denial of Service (DDoS) attack on a prominent internet service provider [1].",
+   "judged": true,
+   "correct": true,
+   "supported": true,
+   "citation_precision": 1.0,
+   "token_f1": 0.45714285714285713
+  },
+  {
+   "id": "sxsljupc-q2",
+   "answerable": true,
+   "answered": true,
+   "answer": "Nature guide Maria Gonzales advises visitors to stay as silent as possible and let the forest speak. [1]",
+   "judged": true,
+   "correct": true,
+   "supported": true,
+   "citation_precision": 1.0,
+   "token_f1": 0.72
+  },
+  {
+   "id": "gsrssxhm-q2",
+   "answerable": true,
+   "answered": true,
+   "answer": "Dr. Kevin Patel explained in his seminar that a deep understanding of muscle movement mechanisms helps tailor training to avoid common injuries like tendonitis and muscle strains [1].",
+   "judged": true,
+   "correct": true,
+   "supported": true,
+   "citation_precision": 1.0,
+   "token_f1": 0.6808510638297872
+  },
+  {
+   "id": "vmmpzckz-q1",
+   "answerable": true,
+   "answered": true,
+   "answer": "The Comprehensive Public Works Regulatory Almanac is affectionately dubbed 'The Behemoth' by the three people who have actually read it. [1]",
+   "judged": true,
+   "correct": true,
+   "supported": true,
+   "citation_precision": 1.0,
+   "token_f1": 0.1111111111111111
+  },
+  {
+   "id": "bcnilrfj-q2",
+   "answerable": true,
+   "answered": true,
+   "answer": "Jessica Lin started the 'Fit & Green Teens' initiative on September 15, 2023 [1]. The purpose of the group is to organize weekly meetups involving activities like yoga, outdoor circuit training, and hiking to build a community and stay active [1].",
+   "judged": true,
+   "correct": true,
+   "supported": true,
+   "citation_precision": 1.0,
+   "token_f1": 0.6181818181818182
+  },
+  {
+   "id": "wpyudgak-q2",
+   "answerable": true,
+   "answered": true,
+   "answer": "By analyzing historical data and using real-time data from deployed sensors, AI algorithms can predict and identify equipment likely to fail [1]. These machine learning models recognize patterns that indicate imminent breakdowns before human operators notice an issue [1].",
+   "judged": true,
+   "correct": true,
+   "supported": true,
+   "citation_precision": 1.0,
+   "token_f1": 0.4482758620689655
+  },
+  {
+   "id": "szftspdh-q1",
+   "answerable": true,
+   "answered": true,
+   "answer": "Central Bank Governor Joshua Stein made headlines at the close of December 2023 by ostensibly hinting at a weaker currency policy to boost exports. [1]",
+   "judged": true,
+   "correct": true,
+   "supported": true,
+   "citation_precision": 1.0,
+   "token_f1": 0.37037037037037035
+  },
+  {
+   "id": "hkdvapkm-q5",
+   "answerable": true,
+   "answered": true,
+   "answer": "FinTech companies are helping bridge the gap between compliance and cybersecurity by utilizing technologies like artificial intelligence and blockchain to enhance security and meet stringent regulatory requirements. [1] Additionally, many traditional banks have partnered with these FinTech firms since September 2023 to streamline their compliance processes and improve their security posture. [1]",
+   "judged": true,
+   "correct": true,
+   "supported": true,
+   "citation_precision": 1.0,
+   "token_f1": 0.5277777777777778
+  },
+  {
+   "id": "wwtlclef-q5",
+   "answerable": true,
+   "answered": true,
+   "answer": "EcoTrack is a groundbreaking app unveiled by Emma in early 2024 that is designed to incentivize recycling and conservation efforts among young people [1]. It provides a platform for users to log their daily sustainability actions and earn points that can be exchanged for local discounts and other benefits [1].",
+   "judged": true,
+   "correct": true,
+   "supported": true,
+   "citation_precision": 1.0,
+   "token_f1": 0.4262295081967213
+  },
+  {
+   "id": "kuyvnglm-q5",
+   "answerable": false,
+   "answered": true,
+   "answer": "In a world veering toward the instant and the convenient, the old-fashioned ways of baking may seem obsolete [1].",
+   "judged": true,
+   "correct": false,
+   "supported": true
+  },
+  {
+   "id": "amegijxr-q2",
+   "answerable": false,
+   "answered": true,
+   "answer": "Following major outages, consumer trust in digital services dips, which can sometimes result in a more long-term impact on their spending habits and service subscriptions. [1]",
+   "judged": true,
+   "correct": true,
+   "supported": true
+  },
+  {
+   "id": "qgxnwsbz-q4",
+   "answerable": false,
+   "answered": true,
+   "answer": "Freelancers often possess the flexibility to drive local initiatives, participate in local governance, and contribute more to their communities [1]. Additionally, freelancers tend to be natural networkers who build connections both locally and globally [1].",
+   "judged": true,
+   "correct": true,
+   "supported": true
+  },
+  {
+   "id": "wjlsnklo-q4",
+   "answerable": false,
+   "answered": false,
+   "answer": "The documents don't answer this."
+  },
+  {
+   "id": "xowavclk-q5",
+   "answerable": false,
+   "answered": true,
+   "answer": "Educational institutions offer evening classes, online courses, and part-time options to accommodate the diverse lifestyles of adult learners [1]. Additionally, online learning platforms allow adults to study at their own pace and from their homes [1].",
+   "judged": true,
+   "correct": true,
+   "supported": true
+  },
+  {
+   "id": "pgynijkn-q5",
+   "answerable": false,
+   "answered": false,
+   "answer": "The documents don't answer this."
+  },
+  {
+   "id": "lbxrbtom-q5",
+   "answerable": false,
+   "answered": false,
+   "answer": "The documents don't answer this."
+  },
+  {
+   "id": "ohjcjcit-q5",
+   "answerable": false,
+   "answered": true,
+   "answer": "Young artisans are combining traditional heritage skills with environmentally-conscious creation, such as using silver with recycled plastic components [1]. Others make furniture using reclaimed wood and non-toxic finishes to create new heirlooms without harming the environment [1].",
+   "judged": true,
+   "correct": true,
+   "supported": true
+  },
+  {
+   "id": "jhinodmy-q5",
+   "answerable": false,
+   "answered": false,
+   "answer": "The documents don't answer this."
+  },
+  {
+   "id": "azpqilse-q3",
+   "answerable": false,
+   "answered": true,
+   "answer": "Folklore enriches the curriculum by providing students with a multi-dimensional view of geography and history, while continuing to evolve and inspire in modern times. [1] [2] Additionally, the ongoing study and celebration of folklore and myth reveal the lasting influence of archetypes found in celebrations, literature, art, and media. [3]",
+   "judged": true,
+   "correct": true,
+   "supported": true
+  },
+  {
+   "id": "adknmljy-q5",
+   "answerable": false,
+   "answered": true,
+   "answer": "Chef Zhao embraced fusion cuisine on March 1 by marrying traditional wok techniques with global flavors, such as combining Szechuan pepper with Argentinean chimichurri [1].",
+   "judged": true,
+   "correct": false,
+   "supported": true
+  },
+  {
+   "id": "xdlihuno-q3",
+   "answerable": false,
+   "answered": false,
+   "answer": "The documents don't answer this."
+  },
+  {
+   "id": "rwkkvrel-q5",
+   "answerable": false,
+   "answered": false,
+   "answer": "The documents don't answer this."
+  },
+  {
+   "id": "bwpfrsvi-q3",
+   "answerable": false,
+   "answered": false,
+   "answer": "The documents don't answer this."
+  },
+  {
+   "id": "ltunydpw-q5",
+   "answerable": false,
+   "answered": false,
+   "answer": "The documents don't answer this."
+  },
+  {
+   "id": "gdnuvmbc-q5",
+   "answerable": false,
+   "answered": true,
+   "answer": "EthicAI Labs, founded by Lina Rodriguez, provides guidelines and tools to help startups self-assess the ethical implications of their AI solutions [1]. Additionally, the adoption of ethical AI guidelines is crucial for small and medium-sized enterprises to build trust and ensure inclusivity and fairness [2].",
+   "judged": true,
+   "correct": true,
+   "supported": true
+  },
+  {
+   "id": "czmkqpln-q5",
+   "answerable": false,
+   "answered": false,
+   "answer": "The documents don't answer this."
+  },
+  {
+   "id": "gfofkuzm-q5",
+   "answerable": false,
+   "answered": true,
+   "answer": "Training programs for soilless farming drive community engagement and bolster local economies by creating job opportunities within the urban farming sector [1].",
+   "judged": true,
+   "correct": false,
+   "supported": true
+  },
+  {
+   "id": "lmjegybo-q4",
+   "answerable": false,
+   "answered": true,
+   "answer": "Non-swimmers can explore safely beneath the surface of Pickerel Pond by taking guided tours offered by dive master Emily Clarkson [1]. Additionally, beginners can learn sailing with instructors like Everett Jones at Sunshine Marina or take fishing workshops with experienced fisherman Henry Cooper [1] [2].",
+   "judged": true,
+   "correct": true,
+   "supported": false
+  },
+  {
+   "id": "ohqiwogl-q2",
+   "answerable": false,
+   "answered": false,
+   "answer": "The documents don't answer this."
+  }
+ ]
+}
