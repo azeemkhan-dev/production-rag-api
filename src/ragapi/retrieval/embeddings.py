@@ -54,11 +54,16 @@ class FastEmbedder:
         model: str = "BAAI/bge-small-en-v1.5",
         batch_size: int = 16,  # small batches keep peak memory low on 8 GB machines
         threads: int | None = None,
+        cache_dir: Path | None = None,
     ) -> None:
         from fastembed import TextEmbedding  # optional dependency: pip install -e ".[embed]"
 
         self.name = model
-        self._model = TextEmbedding(model_name=model, threads=threads)
+        self._model = TextEmbedding(
+            model_name=model,
+            threads=threads,
+            cache_dir=str(cache_dir) if cache_dir else None,
+        )
         self._batch_size = batch_size
         self.dim = len(next(iter(self._model.query_embed(["probe"]))))
 

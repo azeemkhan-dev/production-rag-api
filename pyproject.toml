@@ -26,6 +26,7 @@ dependencies = [
 [project.optional-dependencies]
 data = ["pyarrow>=17"]
 embed = ["fastembed>=0.4"]
+demo = ["playwright>=1.45"]
 dev = [
     "fakeredis[lua]>=2.24",
     "mypy>=1.10",
