@@ -70,11 +70,17 @@ class HybridIndex:
     def __len__(self) -> int:
         return len(self.chunks)
 
-    def add(self, chunks: Sequence[Chunk], batch_size: int = 256) -> None:
+    def add(
+        self,
+        chunks: Sequence[Chunk],
+        batch_size: int = 256,
+        vectors: list[list[float]] | None = None,
+    ) -> None:
         known = [c.id for c in chunks if c.id in self.chunks]
         if known or len({c.id for c in chunks}) != len(chunks):
             raise ValueError(f"duplicate chunk ids, e.g. {(known or ['in this batch'])[0]!r}")
-        vectors = self.embedder.embed_documents([c.text for c in chunks])
+        if vectors is None:
+            vectors = self.embedder.embed_documents([c.text for c in chunks])
         for start in range(0, len(chunks), batch_size):
             batch = slice(start, start + batch_size)
             self.client.upsert(

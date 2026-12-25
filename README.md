@@ -1,7 +1,7 @@
 # Production RAG API
 
 Ask questions about a set of documents and get answers that point to the passage they came from.
-Work in progress: the data layer, chunking and hybrid search are in place. Answering comes next.
+Work in progress: search, answering and the HTTP API work. Caching and rate limiting come next.
 
 ## Data
 
@@ -30,11 +30,38 @@ returns the 200-word section around them.
 Search combines BM25 and dense vectors with reciprocal rank fusion (Cormack et al., 2009). Qdrant holds the
 vectors and the text, and BM25 is rebuilt from it at startup.
 
+## API
+
+| Endpoint | What it does |
+|---|---|
+| `POST /v1/query` | Answer a question with citations, as JSON or as an event stream with `"stream": true` |
+| `POST /v1/retrieve` | Search only, no model call |
+| `GET /v1/documents`, `GET /v1/documents/{id}` | List documents, read one |
+| `POST /v1/documents` | Add a document; the same text twice gives the same id |
+| `DELETE /v1/documents/{id}` | Remove a document and its chunks |
+| `GET /healthz`, `GET /readyz` | Process is up, databases are reachable |
+
+Every `/v1` request needs a key: `Authorization: Bearer <key>`. Errors are `application/problem+json` with a
+request id.
+
+Each citation gives the quoted sentence and its position in the document. Citation numbers that point to no
+passage are removed, and an answer left without a valid citation is replaced with "The documents don't answer
+this."
+
+```
+export RAGAPI_API_KEYS="me=change-this-to-a-long-key"
+uvicorn --factory ragapi.api.app:create_app
+```
+
+Without further settings the answer is the best matching sentence, which needs no model key. For written
+answers set `RAGAPI_PROVIDER=gemini` and `RAGAPI_GEMINI_API_KEY`. The other settings are in
+`src/ragapi/settings.py`.
+
 ## Setup
 
 ```
 python -m venv .venv
-.venv/bin/pip install -e ".[data,dev]"     # Windows: .venv\Scripts\pip
+.venv/bin/pip install -e ".[data,embed,dev]"     # Windows: .venv\Scripts\pip
 pytest
 ```
 

@@ -3,7 +3,9 @@
 from __future__ import annotations
 
 from pathlib import Path
+from typing import Literal
 
+from pydantic import SecretStr
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -13,3 +15,19 @@ class Settings(BaseSettings):
     data_dir: Path = Path("data")
     subset_size: int = 200
     subset_seed: str = "repliqa-0"
+
+    # Comma-separated name=key pairs. The name is what shows up in logs.
+    api_keys: SecretStr = SecretStr("")
+    # Optional key handed to visitors of the web page. It can ask questions but can't
+    # add or delete documents.
+    demo_key: SecretStr = SecretStr("")
+
+    qdrant_url: str = ""  # empty: an embedded database under data_dir
+    embedder: Literal["bge-small", "hash"] = "bge-small"
+    provider: Literal["gemini", "extractive"] = "extractive"
+    gemini_model: str = "gemini-3.5-flash-lite"
+    gemini_api_key: SecretStr = SecretStr("")
+
+    top_k: int = 5
+    answer_timeout_s: float = 30.0
+    max_document_chars: int = 200_000

@@ -24,6 +24,15 @@ def _cut(text: str, span: Span, boundary: re.Pattern[str]) -> list[Span]:
     return [p for p in pieces if text[p[0] : p[1]].strip()]
 
 
+def sentence_spans(text: str) -> list[Span]:
+    """Sentences as positions in `text`, with paragraph breaks always ending one."""
+    return [
+        sentence
+        for paragraph in _cut(text, (0, len(text)), _PARAGRAPH)
+        for sentence in _cut(text, paragraph, _SENTENCE)
+    ]
+
+
 def split_span(text: str, span: Span, size: int, level: int = 0) -> list[Span]:
     """Pieces of `span` with at most `size` words, cut at the largest boundary that works."""
     words = word_spans(text, *span)
