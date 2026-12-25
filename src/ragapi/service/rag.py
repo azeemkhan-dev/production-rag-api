@@ -14,7 +14,7 @@ from qdrant_client import QdrantClient
 from ragapi.cache.store import Cache
 from ragapi.chunking import Chunker
 from ragapi.data.models import Document
-from ragapi.generation.citations import Citation, resolve
+from ragapi.generation.citations import Citation, add_missing, resolve
 from ragapi.generation.prompts import NO_ANSWER, SYSTEM, user_prompt
 from ragapi.generation.providers import Provider
 from ragapi.retrieval.embeddings import Embedder
@@ -35,8 +35,9 @@ class Answer:
 
 def finish(raw: str, hits: list[Hit]) -> Answer:
     """Turn model output into an answer. Text without one valid citation is not shown."""
-    if NO_ANSWER not in raw:
-        text, citations = resolve(raw, [h.chunk for h in hits])
+    passages = [h.chunk for h in hits]
+    if NO_ANSWER not in raw and (cited := add_missing(raw, passages)):
+        text, citations = resolve(cited, passages)
         if citations:
             return Answer(True, text, citations, hits)
     return Answer(False, NO_ANSWER_TEXT, [], hits)

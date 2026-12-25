@@ -5,7 +5,7 @@ from qdrant_client import QdrantClient
 
 from ragapi.chunking import Chunk, RecursiveChunker
 from ragapi.data.models import Document
-from ragapi.generation.citations import resolve
+from ragapi.generation.citations import add_missing, resolve
 from ragapi.generation.prompts import user_prompt
 from ragapi.generation.providers import ExtractiveProvider
 from ragapi.retrieval.embeddings import HashEmbedder
@@ -39,6 +39,14 @@ def test_marker_after_the_full_stop_uses_the_sentence_before_it() -> None:
 
 def test_invalid_markers_are_dropped() -> None:
     assert resolve("The dam broke [0][7].", PASSAGES) == ("The dam broke.", [])
+
+
+def test_forgotten_citations_are_added_when_a_passage_holds_the_words() -> None:
+    text = add_missing("The dam broke on Monday. The mayor thanked the crew.", PASSAGES)
+    assert text == "The dam broke on Monday. [1] The mayor thanked the crew. [2]"
+    assert add_missing("The dam broke on Monday. Two bridges collapsed too.", PASSAGES) is None
+    assert add_missing("The dam broke [1].", PASSAGES) == "The dam broke [1]."
+    assert add_missing("", PASSAGES) is None
 
 
 def test_passages_cannot_close_their_own_block() -> None:

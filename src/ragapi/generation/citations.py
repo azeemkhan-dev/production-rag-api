@@ -62,3 +62,27 @@ def resolve(text: str, passages: Sequence[Chunk]) -> tuple[str, list[Citation]]:
             out.append(f" [{citations[index].number}]")
     out.append(text[position:])
     return "".join(out).strip(), list(citations.values())
+
+
+def add_missing(text: str, passages: Sequence[Chunk], min_share: float = 0.7) -> str | None:
+    """Add markers to an answer that came without any.
+
+    Models sometimes give a right answer and forget to cite it. Each sentence gets the
+    passage that holds most of its words. If a sentence has no passage with at least
+    `min_share` of them, there is nothing to show as its source, so the result is None.
+    """
+    if _MARKER.search(text):
+        return text
+    words = [set(tokenize(p.context)) for p in passages]
+    out: list[str] = []
+    for start, end in sentence_spans(text):
+        sentence = text[start:end].strip()
+        wanted = set(tokenize(sentence))
+        if not wanted or not words:
+            return None
+        shares = [len(wanted & found) / len(wanted) for found in words]
+        best = max(range(len(shares)), key=shares.__getitem__)
+        if shares[best] < min_share:
+            return None
+        out.append(f"{sentence} [{best + 1}]")
+    return " ".join(out) or None

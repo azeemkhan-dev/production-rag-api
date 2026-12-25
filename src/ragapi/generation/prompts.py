@@ -1,10 +1,11 @@
-"""The answering prompt. Change PROMPT_VERSION with it, so cached answers expire."""
+"""The answering prompt. Raise PROMPT_VERSION when it or the citation checks
+change, so cached answers expire."""
 
 from __future__ import annotations
 
 from collections.abc import Sequence
 
-PROMPT_VERSION = "1"
+PROMPT_VERSION = "2"
 NO_ANSWER = "NOT_IN_DOCUMENTS"
 
 SYSTEM = f"""You answer questions using only the numbered passages you are given.

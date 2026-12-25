@@ -1,6 +1,7 @@
 """Answer evaluation on 100 questions, 20 of which the documents can't answer.
 
     python -m ragapi.eval.answers
+    python -m ragapi.eval.answers --holdout 25    other answerable questions, to check a fix
 
 Scores that need no judge: refusals, citation precision and token F1. A model judges
 correctness against the reference answer and whether the cited passages support the answer.
@@ -12,6 +13,7 @@ import asyncio
 import json
 import re
 import string
+import sys
 from collections import Counter
 from collections.abc import Sequence
 from pathlib import Path
@@ -81,8 +83,9 @@ def citation_precision(answer: Answer, document_id: str, gold: tuple[int, int]) 
     return good / len(answer.citations)
 
 
-def pick_questions(corpus: Corpus, manifest: dict[str, Any]) -> list[Question]:
-    ids = [
+def pick_questions(corpus: Corpus, manifest: dict[str, Any], holdout: int = 0) -> list[Question]:
+    """The 100 questions, or `holdout` answerable ones that aren't among them."""
+    ids = pick_documents(manifest["gold"], ANSWERABLE + holdout, "answers")[ANSWERABLE:] or [
         *pick_documents(manifest["gold"], ANSWERABLE, "answers"),
         *pick_documents(manifest["unanswerable"], UNANSWERABLE, "answers"),
     ]
@@ -149,7 +152,7 @@ def summarize(rows: Sequence[dict[str, Any]]) -> dict[str, Any]:
     }
 
 
-async def main() -> None:
+async def main(holdout: int = 0) -> None:
     settings = Settings()
     manifest = json.loads(Path("evalsets/subset-200.json").read_text(encoding="utf-8"))
     corpus = restrict(
@@ -159,7 +162,10 @@ async def main() -> None:
     if not key:
         raise SystemExit("set RAGAPI_GEMINI_API_KEY")
     model = ReplayProvider(
-        GeminiProvider(settings.gemini_model, key), settings.data_dir / "replies", pause_s=4.5
+        GeminiProvider(settings.gemini_model, key),
+        settings.data_dir / "replies",
+        pause_s=4.5,
+        max_calls=60,
     )
     service = RagService(
         QdrantClient(location=":memory:"),
@@ -174,9 +180,11 @@ async def main() -> None:
         answer_timeout_s=600,  # covers the pauses between calls
     )
     await service.add_documents(corpus.documents)
-    rows = await evaluate(service, model, pick_questions(corpus, manifest), manifest["gold"])
+    rows = await evaluate(
+        service, model, pick_questions(corpus, manifest, holdout), manifest["gold"]
+    )
     result = {"model": model.name, "judge": model.name, "summary": summarize(rows), "rows": rows}
-    path = Path("results/answers.json")
+    path = Path("results/answers-holdout.json" if holdout else "results/answers.json")
     path.parent.mkdir(exist_ok=True)
     path.write_text(json.dumps(result, indent=1) + "\n", encoding="utf-8", newline="\n")
     print(f"{model.calls} model calls")
@@ -184,4 +192,4 @@ async def main() -> None:
 
 
 if __name__ == "__main__":
-    asyncio.run(main())
+    asyncio.run(main(int(sys.argv[2]) if sys.argv[1:2] == ["--holdout"] else 0))
