@@ -100,3 +100,8 @@ def test_manifest_splits_questions_three_ways() -> None:
     assert DOC[start:end] == "Repairs took\nnine months"
     assert manifest["unanswerable"] == ["a-q2"]
     assert manifest["gold_not_located"] == ["a-q3"]
+
+
+def test_long_first_line_is_cut_for_the_title() -> None:
+    title = Document("x", "", "Title: Tides " + "and more " * 20).title
+    assert title.startswith("Tides and") and title.endswith("\u2026") and len(title) <= 81

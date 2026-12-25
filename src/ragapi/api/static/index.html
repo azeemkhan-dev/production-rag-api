@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="data:,">
+<title>Ask the documents</title>
+<style>
+  :root {
+    --page: #f6f6f3; --sheet: #fff; --ink: #1d1d1b; --soft: #5f5f5a;
+    --line: #d6d6d0; --link: #1b4a86; --mark: #ffe37a; --mark-pale: #fff6d2;
+    --serif: Charter, "Iowan Old Style", Georgia, serif;
+    --sans: "Segoe UI", system-ui, -apple-system, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--page); color: var(--ink); font: 16px/1.5 var(--sans); }
+  button, input { font: inherit; color: inherit; }
+  button { cursor: pointer; }
+  a { color: var(--link); }
+  :focus-visible { outline: 2px solid var(--link); outline-offset: 2px; }
+  .wrap { max-width: 1240px; margin: 0 auto; padding: 0 28px; }
+
+  header { display: flex; align-items: baseline; justify-content: space-between; gap: 24px; padding: 24px 0 16px; }
+  h1 { font: 600 24px/1.2 var(--serif); margin: 0; }
+  .meta { color: var(--soft); font-size: 14px; display: flex; align-items: baseline; gap: 20px; }
+
+  form { display: flex; border: 1px solid var(--ink); background: var(--sheet); border-radius: 3px; }
+  form:focus-within { box-shadow: 0 0 0 2px var(--link); }
+  form input { flex: 1; min-width: 0; border: 0; background: none; padding: 13px 16px; font-size: 18px; outline: none; }
+  form button { border: 0; border-left: 1px solid var(--ink); background: none; padding: 0 26px; font-weight: 600; }
+  form button:hover { background: var(--ink); color: #fff; }
+
+  .tries { margin: 12px 0 0; font-size: 15px; color: var(--soft); display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 20px; }
+  .tries button, .plain { border: 0; background: none; padding: 3px 0; color: var(--link); text-align: left; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+  .tries button:hover, .plain:hover { text-decoration-thickness: 2px; }
+
+  main { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 48px; margin: 28px 0 48px; align-items: start; }
+  main[hidden] { display: none; }
+  h2 { font: 600 17px/1.4 var(--sans); margin: 0 0 12px; }
+  .answer { font: 21px/1.6 var(--serif); margin: 0; max-width: 32em; }
+  .cite { border: 0; background: none; color: var(--link); font: 600 13px/1 var(--sans); padding: 5px 4px; vertical-align: 5px; border-radius: 2px; }
+  .cite:hover, .cite[aria-pressed=true] { background: var(--mark); color: var(--ink); }
+  .stats { margin: 18px 0 0; color: var(--soft); font-size: 14px; }
+  .sources { list-style: none; margin: 20px 0 0; padding: 12px 0 0; border-top: 1px solid var(--line); font-size: 15px; }
+  .sources li { display: flex; align-items: baseline; gap: 10px; padding: 2px 0; }
+  .sources span { color: var(--soft); min-width: 1.3em; }
+
+  details { margin-top: 20px; border-top: 1px solid var(--line); padding-top: 12px; font-size: 14px; }
+  summary { cursor: pointer; font-size: 15px; }
+  details p { color: var(--soft); margin: 10px 0; max-width: 62ch; }
+  .scroll { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+  th { font-weight: 600; text-align: left; }
+  th, td { padding: 6px 12px 6px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { vertical-align: bottom; line-height: 1.3; }
+  th:not(:first-child), td:not(:first-child) { text-align: right; min-width: 72px; }
+
+  pre { background: var(--sheet); border: 1px solid var(--line); padding: 12px 14px; margin: 6px 0 14px; font: 13px/1.55 Consolas, Menlo, monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .docs { list-style: none; margin: 0 0 16px; padding: 12px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); font-size: 15px; }
+  .docs li { padding: 3px 0; }
+  .docs span { color: var(--soft); margin-left: 12px; }
+
+  .source { background: var(--sheet); border: 1px solid var(--line); position: sticky; top: 16px; height: clamp(300px, calc(100vh - 250px), 620px); display: flex; flex-direction: column; }
+  .bar { display: flex; justify-content: space-between; gap: 16px; padding: 10px 24px; border-bottom: 1px solid var(--line); font-size: 14px; color: var(--soft); }
+  .bar button { display: none; }
+  .paper { overflow-y: auto; padding: 24px 36px 48px; font: 17px/1.65 var(--serif); color: #55554f; position: relative; }
+  .paper h3 { font: 600 23px/1.25 var(--serif); color: var(--ink); margin: 0 0 4px; }
+  .paper h4 { font: 600 17px/1.4 var(--serif); color: var(--ink); margin: 24px 0 4px; }
+  .paper p { margin: 0 0 14px; }
+  .problem { font: 17px/1.55 var(--sans); }
+  mark { background: var(--mark-pale); color: var(--ink); padding: 2px 0; }
+  mark.on { background: var(--mark); }
+  .near mark { background: none; }
+  .near p:has(mark.on) { outline: 1px dashed var(--soft); outline-offset: 7px; margin-bottom: 24px; }
+  .near-label { display: block; font: 600 13px/1.5 var(--sans); color: var(--soft); margin: 18px 0 8px; }
+  .cite.weak[aria-pressed=true] { background: none; outline: 1px dashed var(--soft); }
+
+  .tip { position: absolute; z-index: 5; max-width: 340px; background: var(--sheet); border: 1px solid var(--ink); padding: 10px 14px; font: 15px/1.5 var(--serif); pointer-events: none; }
+  .tip b { display: block; font: 600 13px/1.5 var(--sans); }
+  .tip[hidden] { display: none; }
+
+  @media (max-width: 820px) {
+    .wrap { padding: 0 18px; }
+    header { flex-direction: column; gap: 4px; }
+    form button { padding: 0 18px; }
+    main { grid-template-columns: minmax(0, 1fr); }
+    .answer { font-size: 19px; }
+    table, thead, tbody { display: block; }
+    tr { display: grid; grid-template-columns: repeat(4, 1fr); border-bottom: 1px solid var(--line); padding: 6px 0; }
+    th, td, th:not(:first-child), td:not(:first-child) { border: 0; padding: 2px 8px 2px 0; text-align: left; min-width: 0; }
+    th:first-child, td:first-child { grid-column: 1 / -1; }
+    .tries { flex-direction: column; align-items: flex-start; }
+    .tries button { padding: 7px 0; }
+    .source { display: none; position: fixed; inset: auto 0 0 0; top: auto; height: 52vh; border: 0; border-top: 2px solid var(--ink); }
+    .source.open { display: flex; }
+    .bar { padding: 8px 18px; }
+    .bar button { display: block; }
+    .paper { padding: 18px 18px 40px; }
+    main.sheet-open { padding-bottom: 52vh; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Ask the documents</h1>
+    <div class="meta"><a href="https://github.com/azeemkhan-dev/production-rag-api#results">Measured results</a> <button class="plain" id="browse" type="button" aria-expanded="false" aria-controls="docs"></button></div>
+  </header>
+  <ul class="docs" id="docs" hidden></ul>
+
+  <form id="form">
+    <input id="q" aria-label="Your question" placeholder="Ask a question about the documents" autocomplete="off" maxlength="300">
+    <button>Ask</button>
+  </form>
+  <div class="tries" id="tries"><span>Try one:</span></div>
+
+  <main id="main" hidden>
+    <section aria-live="polite">
+      <h2 id="asked"></h2>
+      <p class="answer" id="answer"></p>
+      <p class="stats" id="stats"></p>
+      <ol class="sources" id="sources"></ol>
+      <details id="how">
+        <summary>How this answer was found</summary>
+        <p>Two searches run on every question: one matches words, the other matches meaning. Rank 1 is the best match. The two ranks are combined into one score, and the best passages go to the model.</p>
+        <div class="scroll"><table>
+          <thead><tr><th>Passage</th><th>Word search rank</th><th>Meaning search rank</th><th>Combined score</th><th>Used in answer</th></tr></thead>
+          <tbody id="rows"></tbody>
+        </table></div>
+        <p id="times"></p>
+      </details>
+      <details id="api">
+        <summary>Show the API request</summary>
+        <p>This page uses the same endpoint as any other client.</p>
+        <pre id="request" tabindex="0" aria-label="Request"></pre>
+        <p>Response</p>
+        <pre id="response" tabindex="0" aria-label="Response"></pre>
+      </details>
+    </section>
+    <aside class="source" id="source" aria-label="Source document">
+      <div class="bar"><span id="where"></span><button class="plain" id="close" type="button">Close</button></div>
+      <div class="paper" id="paper" tabindex="0"></div>
+    </aside>
+  </main>
+</div>
+<div class="tip" id="tip" role="tooltip" hidden></div>
+
+<script>
+const $ = id => document.getElementById(id);
+const el = (tag, text, cls) => { const e = document.createElement(tag); if (text != null) e.textContent = text; if (cls) e.className = cls; return e; };
+const texts = new Map();
+let key = "", documents = [], shown = null, run = 0;
+
+const call = (path, body) => fetch(path, {
+  method: body ? "POST" : "GET",
+  headers: { Authorization: `Bearer ${key}`, ...(body && { "Content-Type": "application/json" }) },
+  body: body && JSON.stringify(body)
+});
+const documentText = async id => {
+  if (!texts.has(id)) {
+    const reply = await call(`/v1/documents/${encodeURIComponent(id)}`);
+    if (!reply.ok) throw new Error("document");
+    texts.set(id, await reply.json());
+  }
+  return texts.get(id);
+};
+
+function sheet(open) { $("source").classList.toggle("open", open); $("main").classList.toggle("sheet-open", open); }
+// On a phone the source covers the lower half, so lift the answer above it if needed.
+function lift() {
+  const s = $("source"), low = $("answer").getBoundingClientRect().bottom + 16;
+  if (getComputedStyle(s).position === "fixed") scrollBy(0, Math.max(0, low - s.getBoundingClientRect().top));
+}
+
+function reset(q) {
+  $("main").hidden = false; $("tip").hidden = true; $("asked").textContent = q; $("answer").className = "answer";
+  for (const id of ["answer", "stats", "sources", "rows", "times", "request", "response"]) $(id).replaceChildren();
+  $("sources").hidden = $("how").hidden = $("api").hidden = true;
+  $("source").style.visibility = "hidden"; sheet(false);
+}
+
+function problem(status, retry) {
+  const wait = Number(retry) || 60;
+  $("answer").className = "problem"; $("stats").textContent = "";
+  $("answer").textContent = status === 429 ? `You have asked a lot of questions in a short time. Please wait ${wait} second${wait === 1 ? "" : "s"} and ask again.`
+    : status === 422 ? "Please ask a question of 3 to 300 characters."
+    : status === 502 || status === 504 ? "The model did not answer in time. Please ask again."
+    : status ? "Something went wrong on the server. Please ask again in a moment."
+    : "The server cannot be reached. Check your connection and ask again.";
+}
+
+async function ask(q, link = true) {
+  const mine = ++run;
+  $("q").value = q; reset(q);
+  if (link) history.pushState(null, "", `?q=${encodeURIComponent(q)}`);
+  $("stats").textContent = "Searching the documents\u2026";
+  try {
+    const reply = await call("/v1/query", { question: q, stream: true });
+    if (mine !== run) return;
+    if (!reply.ok) { problem(reply.status, reply.headers.get("Retry-After")); return; }
+    const reader = reply.body.pipeThrough(new TextDecoderStream()).getReader();
+    let buffer = "", text = "", done = false;
+    for (;;) {
+      const { value, done: end } = await reader.read();
+      if (mine !== run) { reader.cancel(); return; }
+      if (end) break;
+      buffer += value;
+      for (let cut; (cut = buffer.indexOf("\n\n")) >= 0; buffer = buffer.slice(cut + 2)) {
+        const [name, data] = buffer.slice(0, cut).split("\n");
+        const event = JSON.parse(data.slice(6));
+        if (name === "event: delta") {
+          // Citation numbers are final only in the checked answer, so leave them out until then.
+          text += event.text; $("answer").textContent = text.replace(/\s*\[[^\]]*\]?/g, "");
+          $("stats").textContent = "Checking the sources\u2026";
+        } else if (name === "event: answer") { show(q, event); done = true; }
+        else { problem(event.status); done = true; }
+      }
+    }
+    if (!done) problem(0);
+  } catch { if (mine === run) problem(0); }
+}
+
+function show(q, a) {
+  const closest = a.passages[0], hit = a.cache === "hit", t = a.timings_ms;
+  const cites = a.answered ? a.citations
+    : closest ? [{ number: 1, document_id: closest.document_id, document: closest.document, start: closest.start, end: closest.end, quote: closest.text }] : [];
+  const pick = c => { $("tip").hidden = true; open(cites, c, !a.answered); sheet(true); lift(); };
+  $("answer").replaceChildren();
+  for (const part of a.answer.split(/\s*(\[\d+\])/)) {
+    const cite = /^\[\d+\]$/.test(part) && a.citations.find(c => `[${c.number}]` === part);
+    $("answer").append(cite ? marker(cite, pick, false) : part);
+  }
+  if (!a.answered && closest) $("answer").append(" The closest passage is not an answer, but you can read it.", marker(cites[0], pick, true));
+  $("stats").textContent = hit ? `Answered in ${t.total < 10 ? "less than 0.01" : (t.total / 1000).toFixed(2)} s, from the cache`
+    : `Answered in ${(t.total / 1000).toFixed(1)} s.${a.cache === "miss" ? " Ask again to see it come from the cache." : ""}`;
+  for (const c of cites) {
+    const li = el("li"), b = el("button", c.document, "plain");
+    b.type = "button"; b.onclick = () => pick(c);
+    li.append(el("span", c.number), b); $("sources").append(li);
+  }
+  for (const p of a.passages) {
+    const tr = el("tr"), words = p.text.split(/\s+/);
+    tr.append(el("td", words.slice(0, 24).join(" ") + (words.length > 24 ? "\u2026" : "")), el("td", p.word_rank ?? "\u2013"),
+      el("td", p.meaning_rank ?? "\u2013"), el("td", p.score.toFixed(4)), el("td", p.used ? "Yes" : "No"));
+    $("rows").append(tr);
+  }
+  $("times").textContent = hit ? "This time the saved answer was used, so neither the search nor the model ran."
+    : `Search took ${Math.round(t.search)} ms and writing the answer took ${Math.round(t.generate)} ms.`;
+  const body = JSON.stringify({ question: q }).replace(/'/g, "'\\''");
+  $("request").textContent = `curl ${location.origin}/v1/query \\\n  -H "Authorization: Bearer $API_KEY" \\\n  -H "Content-Type: application/json" \\\n  -d '${body}'`;
+  $("response").textContent = JSON.stringify({ ...a, passages: a.passages.map(p => ({ ...p, text: p.text.slice(0, 80) + "\u2026" })) }, null, 2);
+  $("sources").hidden = !cites.length; $("how").hidden = !a.passages.length; $("api").hidden = false;
+  shown = null; if (cites.length) open(cites, cites[0], !a.answered);
+}
+
+function marker(c, pick, weak) {
+  const b = el("button", `[${c.number}]`, weak ? "cite weak" : "cite");
+  b.type = "button"; b.dataset.n = c.number; b.setAttribute("aria-label", `Source ${c.number}: ${c.document}`);
+  b.onclick = () => pick(c);
+  b.onmouseenter = b.onfocus = () => tip(b, c);
+  b.onmouseleave = b.onblur = () => { $("tip").hidden = true; };
+  return b;
+}
+
+// Paragraphs of a document with their positions, so quotes can be marked by position.
+function paragraphs(text) {
+  const out = []; let at = 0;
+  for (const piece of text.split(/(\n\s*\n)/)) { if (piece.trim()) out.push([at, at + piece.length]); at += piece.length; }
+  return out;
+}
+
+// Without a citation, the document opens from the top with nothing marked.
+async function open(cites, cite, near) {
+  const id = cite.document_id, mine = run, paper = $("paper"), view = `${mine}:${id}:${Boolean(cites)}`;
+  let d;
+  try { d = await documentText(id); }
+  catch { if (mine === run) { $("source").style.visibility = ""; $("where").textContent = "The document could not be loaded"; paper.replaceChildren(); shown = null; } return; }
+  if (mine !== run) return;
+  const fresh = shown !== view;
+  if (fresh) {
+    paper.classList.toggle("near", Boolean(near)); paper.replaceChildren(el("h3", d.title));
+    const marks = (cites || []).filter(c => c.document_id === id).sort((a, b) => a.start - b.start);
+    for (const [from, to] of paragraphs(d.text)) {
+      if (from === 0 && d.text.slice(from, to).trim() === d.title) continue;
+      const p = el("p"); let at = from;
+      for (const c of marks) {
+        const start = Math.max(c.start, at), end = Math.min(c.end, to);
+        if (start >= end) continue;
+        const m = el("mark", d.text.slice(start, end)); m.dataset.n = c.number;
+        if (near && !paper.querySelector(".near-label")) p.append(el("span", "Closest passage, not an answer", "near-label"));
+        p.append(d.text.slice(at, start), m); at = end;
+      }
+      p.append(d.text.slice(at, to)); paper.append(p);
+    }
+    $("where").textContent = `${d.title}${d.title.endsWith("\u2026") ? "" : "."} ${d.words.toLocaleString("en")} words`; shown = view;
+  }
+  $("source").style.visibility = "";
+  document.querySelectorAll("mark").forEach(m => m.classList.toggle("on", Number(m.dataset.n) === cite.number));
+  document.querySelectorAll(".cite").forEach(b => b.setAttribute("aria-pressed", Number(b.dataset.n) === cite.number));
+  // Scroll only the document. The answer the reader is looking at stays still.
+  requestAnimationFrame(() => {
+    const m = paper.querySelector("mark.on"), calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!m) { paper.scrollTo(0, 0); return; }
+    const top = m.getBoundingClientRect().top - paper.getBoundingClientRect().top + paper.scrollTop - paper.clientHeight / 3;
+    paper.scrollTo({ top, behavior: fresh || calm ? "auto" : "smooth" });
+  });
+}
+
+function tip(b, c) {
+  const t = $("tip"), r = b.getBoundingClientRect(), quote = c.quote.length > 260 ? c.quote.slice(0, 260) + "\u2026" : c.quote;
+  t.replaceChildren(el("b", c.document), quote); t.hidden = false;
+  t.style.left = Math.max(12, Math.min(r.left, innerWidth - t.offsetWidth - 12)) + scrollX + "px";
+  t.style.top = r.bottom + scrollY + 6 + "px";
+}
+
+$("form").onsubmit = e => { e.preventDefault(); const q = $("q").value.trim(); if (q) ask(q); else $("q").focus(); };
+$("close").onclick = () => sheet(false);
+$("browse").onclick = () => { const hide = !$("docs").hidden; $("docs").hidden = hide; $("browse").setAttribute("aria-expanded", !hide); };
+onpopstate = () => { const q = new URLSearchParams(location.search).get("q"); if (q) ask(q, false); };
+
+(async () => {
+  try {
+    const setup = await (await fetch("/demo.json")).json();
+    key = setup.key;
+    documents = await (await call("/v1/documents")).json();
+    $("browse").textContent = `${documents.length} documents`;
+    for (const d of documents) {
+      const li = el("li"), b = el("button", d.title, "plain");
+      b.type = "button";
+      b.onclick = () => { $("main").hidden = false; open(null, { document_id: d.id }, false); sheet(true); };
+      li.append(b, el("span", `${d.words.toLocaleString("en")} words`)); $("docs").append(li);
+    }
+    for (const q of setup.examples) {
+      const b = el("button", q); b.type = "button"; b.onclick = () => ask(q); $("tries").append(b);
+    }
+    $("tries").hidden = !setup.examples.length;
+    // Open with one answer already on the page, so there is something to look at.
+    const first = new URLSearchParams(location.search).get("q") || setup.examples[0];
+    if (first) ask(first, false);
+  } catch { reset(""); problem(0); }
+})();
+</script>
+</body>
+</html>

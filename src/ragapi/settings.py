@@ -22,6 +22,7 @@ class Settings(BaseSettings):
     # add or delete documents.
     demo_key: SecretStr = SecretStr("")
 
+    seed_file: Path | None = None  # documents to load at startup when there are none yet
     qdrant_url: str = ""  # empty: an embedded database under data_dir
     embedder: Literal["bge-small", "hash"] = "bge-small"
     provider: Literal["gemini", "extractive"] = "extractive"

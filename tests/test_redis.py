@@ -4,6 +4,7 @@ import asyncio
 import time
 from typing import Any
 
+import fakeredis
 import httpx
 import pytest
 from redis.asyncio import Redis
@@ -176,8 +177,8 @@ async def test_redis_down_fail_open(settings: Settings, service: RagService) -> 
     async with connect(settings, service, down()) as http:
         started = time.perf_counter()
         reply = await http.post("/v1/query", json=ASK)
-        # Five Redis calls, each allowed two short attempts.
-        assert time.perf_counter() - started < 4
+        # One timeout for the limiter and one for the cache, not one per lookup.
+        assert time.perf_counter() - started < 3.5
         assert (reply.status_code, reply.json()["cache"]) == (200, "miss")
         ready = await http.get("/readyz")
         assert ready.status_code == 503 and "redis" in ready.json()["detail"]
@@ -189,3 +190,14 @@ async def test_redis_down_fail_closed(settings: Settings, service: RagService) -
         assert (await http.post("/v1/query", json=ASK)).status_code == 503
     with pytest.raises(LimiterUnavailable):
         await SlidingWindowLimiter(down(), fail_open=False).check("a", 1)
+
+
+async def test_cache_comes_back_after_its_rest() -> None:
+    cache = Cache(down(), 60, rest_s=0.2)
+    assert await cache.get_vector("q", "m") is None
+    cache.redis = fakeredis.FakeAsyncRedis()
+    await cache.set_vector([1.0], "q", "m")  # still resting, so nothing is stored
+    await asyncio.sleep(0.25)
+    assert await cache.get_vector("q", "m") is None
+    await cache.set_vector([1.0], "q", "m")
+    assert await cache.get_vector("q", "m") == [1.0]

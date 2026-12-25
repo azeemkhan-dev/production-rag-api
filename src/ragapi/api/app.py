@@ -3,14 +3,18 @@
 from __future__ import annotations
 
 import asyncio
+import json
 import logging
 import re
 import uuid
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
+from importlib.resources import files
+from pathlib import Path
 from typing import Any
 
 from fastapi import FastAPI, HTTPException
+from fastapi.responses import HTMLResponse
 from qdrant_client import QdrantClient
 from redis.asyncio import Redis
 from redis.exceptions import RedisError
@@ -22,7 +26,8 @@ from ragapi.api import errors, routes
 from ragapi.api.auth import parse_keys
 from ragapi.cache.client import connect
 from ragapi.cache.store import Cache
-from ragapi.chunking import RecursiveChunker
+from ragapi.chunking import SmallToBigChunker
+from ragapi.data.models import Document
 from ragapi.generation.providers import ExtractiveProvider, GeminiProvider, Provider
 from ragapi.limits.limiter import SlidingWindowLimiter
 from ragapi.retrieval.embeddings import Embedder, FastEmbedder, HashEmbedder
@@ -30,6 +35,16 @@ from ragapi.service.rag import RagService
 from ragapi.settings import Settings
 
 log = logging.getLogger("ragapi")
+# Questions offered on the page while the sample documents are loaded. The last one has no
+# answer in them.
+EXAMPLES = (
+    (
+        "yfqbxaim",
+        "How did the September outage affect freelance graphic designer Mark Thompson's work?",
+    ),
+    ("kuggcktz", "What is the premise of the 'Coffee with a Cop' program and who initiated it?"),
+    ("amjdzcdc", "What cultural challenges may ToyBox face in Middle Eastern markets?"),
+)
 _REQUEST_ID = re.compile(r"[A-Za-z0-9_-]{8,64}")
 
 
@@ -79,12 +94,21 @@ def build_service(settings: Settings, cache: Cache | None = None) -> RagService:
     return RagService(
         client,
         embedder,
-        RecursiveChunker(),
+        SmallToBigChunker(),
         provider,
         top_k=settings.top_k,
         answer_timeout_s=settings.answer_timeout_s,
         cache=cache,
     )
+
+
+async def seed(service: RagService, path: Path | None) -> None:
+    """Fill an empty database with the documents in a JSON file such as evalsets/mini.json."""
+    if path is None or service.store.documents:
+        return
+    items = json.loads(path.read_text(encoding="utf-8"))["documents"]
+    count = await service.add_documents([Document(**item) for item in items])
+    log.warning("added %d sample documents from %s", count, path)
 
 
 def create_app(
@@ -107,6 +131,7 @@ def create_app(
     async def lifespan(app: FastAPI) -> AsyncIterator[None]:
         if service is None:
             app.state.service = await asyncio.to_thread(build_service, config, cache)
+        await seed(app.state.service, config.seed_file)
         yield
         if redis is not None:
             await redis.aclose()
@@ -128,6 +153,20 @@ def create_app(
     errors.install(app)
     app.include_router(routes.router)
     app.add_middleware(RequestContextMiddleware)
+
+    if demo_key := config.demo_key.get_secret_value().strip():
+
+        @app.get("/", include_in_schema=False)
+        async def page() -> HTMLResponse:
+            html = files("ragapi.api").joinpath("static/index.html").read_text(encoding="utf-8")
+            return HTMLResponse(html, headers={"Cache-Control": "no-cache"})
+
+        @app.get("/demo.json", include_in_schema=False)
+        async def demo() -> dict[str, Any]:
+            """What the page needs. The key is public by design and can only ask questions."""
+            stored = app.state.service.store.documents
+            examples = [question for doc, question in EXAMPLES if doc in stored]
+            return {"key": demo_key, "examples": examples}
 
     @app.get("/healthz")
     async def healthz() -> dict[str, str]:

@@ -5,6 +5,7 @@ from __future__ import annotations
 import hashlib
 import json
 import logging
+import time
 from typing import Any
 
 import numpy as np
@@ -25,23 +26,39 @@ def normalize(question: str) -> str:
 
 
 class Cache:
-    def __init__(self, redis: Redis, ttl_s: int) -> None:
+    """After a failed call the cache leaves Redis alone for `rest_s`, so an outage costs a
+    request one timeout and not one for every lookup."""
+
+    def __init__(self, redis: Redis, ttl_s: int, rest_s: float = 5.0) -> None:
         self.redis = redis
         self.ttl_s = ttl_s
+        self.rest_s = rest_s
+        self._resting_until = 0.0
+
+    def _resting(self) -> bool:
+        return time.monotonic() < self._resting_until
+
+    def _failed(self, action: str) -> None:
+        self._resting_until = time.monotonic() + self.rest_s
+        log.warning("cache %s failed", action, exc_info=True)
 
     async def _get(self, key: str) -> bytes | None:
+        if self._resting():
+            return None
         try:
             value: Any = await self.redis.get(key)
             return value if isinstance(value, bytes) else None
         except RedisError:
-            log.warning("cache read failed", exc_info=True)
+            self._failed("read")
             return None
 
     async def _set(self, key: str, value: bytes) -> None:
+        if self._resting():
+            return
         try:
             await self.redis.set(key, value, ex=self.ttl_s)
         except RedisError:
-            log.warning("cache write failed", exc_info=True)
+            self._failed("write")
 
     async def get_answer(self, question: str, *context: str) -> bytes | None:
         """`context` is everything else that shapes the answer, such as the index version."""

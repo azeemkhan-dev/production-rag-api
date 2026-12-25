@@ -38,3 +38,30 @@ jobs:
         env:
           RAGAPI_TEST_REDIS_URL: redis://localhost:6379/0
         run: pytest
+
+  search-quality:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+      - uses: actions/cache@v6
+        with:
+          path: data/models
+          key: bge-small-en-v1.5
+      - run: pip install -e ".[embed]"
+      - name: Fail if search got worse
+        run: python -m ragapi.eval.gate
+
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - name: Tests and load test with real Redis and Qdrant
+        run: sh scripts/bench.sh
+      - uses: actions/upload-artifact@v7
+        with:
+          name: load-test
+          path: results/load.json

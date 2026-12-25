@@ -13,8 +13,10 @@ class Document:
 
     @property
     def title(self) -> str:
-        """First non-empty line, which is the headline in RepLiQA documents."""
-        return next((line.strip() for line in self.text.splitlines() if line.strip()), self.id)
+        """First non-empty line. In some documents the first paragraph runs on from it."""
+        line = next((line.strip() for line in self.text.splitlines() if line.strip()), self.id)
+        line = line.removeprefix("Title: ")
+        return line if len(line) <= 90 else line[:80].rsplit(" ", 1)[0] + "\u2026"
 
 
 @dataclass(frozen=True)

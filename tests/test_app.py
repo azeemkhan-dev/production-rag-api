@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import json
 from collections.abc import AsyncIterator
+from pathlib import Path
 from typing import Any
 
 import httpx
@@ -9,6 +10,7 @@ import pytest
 from pydantic import SecretStr
 
 from ragapi import __version__
+from ragapi.api.app import create_app, seed
 from ragapi.api.auth import parse_keys
 from ragapi.generation.prompts import NO_ANSWER
 from ragapi.generation.providers import ProviderError
@@ -183,3 +185,26 @@ async def test_request_id_is_kept_or_replaced(client: httpx.AsyncClient) -> None
     assert kept.headers["x-request-id"] == "abc-12345"
     replaced = await client.get("/nowhere", headers={"X-Request-ID": "bad id!"})
     assert replaced.headers["x-request-id"] == replaced.json()["request_id"] != "bad id!"
+
+
+async def test_sample_documents_fill_an_empty_database_only(service: RagService) -> None:
+    path = Path("evalsets/mini.json")
+    await seed(service, path)
+    assert len(service.store.documents) == 20
+    first = next(iter(service.store.documents))
+    await service.delete_document(first)
+    await seed(service, path)
+    assert first not in service.store.documents
+
+
+async def test_page_is_served_only_with_a_demo_key(
+    client: httpx.AsyncClient, service: RagService
+) -> None:
+    assert "Ask the documents" in (await client.get("/")).text
+    assert (await client.get("/demo.json")).json() == {"key": DEMO, "examples": []}
+    app = create_app(Settings(_env_file=None), service)  # type: ignore[call-arg]
+    async with httpx.AsyncClient(
+        transport=httpx.ASGITransport(app=app), base_url="http://test"
+    ) as http:
+        assert (await http.get("/")).status_code == 404
+        assert (await http.get("/demo.json")).status_code == 404
