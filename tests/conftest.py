@@ -1,13 +1,16 @@
 from __future__ import annotations
 
+import os
 from collections.abc import AsyncIterator
 
+import fakeredis
 import httpx
 import pytest
 import pytest_asyncio
 from fastapi import FastAPI
 from pydantic import SecretStr
 from qdrant_client import QdrantClient
+from redis.asyncio import Redis
 
 from ragapi.api.app import create_app
 from ragapi.chunking import RecursiveChunker
@@ -57,3 +60,25 @@ async def client(app: FastAPI, service: RagService) -> AsyncIterator[httpx.Async
         transport=transport, base_url="http://test", headers={"Authorization": f"Bearer {KEY}"}
     ) as http:
         yield http
+
+
+async def forget(server: Redis) -> None:
+    """Delete this project's keys only, in case the server holds anything else."""
+    for key in [k async for k in server.scan_iter("rag:*")]:
+        await server.delete(key)
+
+
+@pytest_asyncio.fixture(params=["fake", "real"])
+async def redis(request: pytest.FixtureRequest) -> AsyncIterator[Redis]:
+    """The same tests run on fakeredis and on the server in RAGAPI_TEST_REDIS_URL, if set."""
+    server: Redis
+    if request.param == "fake":
+        server = fakeredis.FakeAsyncRedis()
+    else:
+        if not (url := os.environ.get("RAGAPI_TEST_REDIS_URL")):
+            pytest.skip("RAGAPI_TEST_REDIS_URL is not set")
+        server = Redis.from_url(url)
+    await forget(server)
+    yield server
+    await forget(server)
+    await server.aclose()

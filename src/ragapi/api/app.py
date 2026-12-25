@@ -12,14 +12,19 @@ from typing import Any
 
 from fastapi import FastAPI, HTTPException
 from qdrant_client import QdrantClient
+from redis.asyncio import Redis
+from redis.exceptions import RedisError
 from starlette.datastructures import Headers, MutableHeaders
 from starlette.types import ASGIApp, Message, Receive, Scope, Send
 
 from ragapi import __version__
 from ragapi.api import errors, routes
 from ragapi.api.auth import parse_keys
+from ragapi.cache.client import connect
+from ragapi.cache.store import Cache
 from ragapi.chunking import RecursiveChunker
 from ragapi.generation.providers import ExtractiveProvider, GeminiProvider, Provider
+from ragapi.limits.limiter import SlidingWindowLimiter
 from ragapi.retrieval.embeddings import Embedder, FastEmbedder, HashEmbedder
 from ragapi.service.rag import RagService
 from ragapi.settings import Settings
@@ -28,8 +33,8 @@ log = logging.getLogger("ragapi")
 _REQUEST_ID = re.compile(r"[A-Za-z0-9_-]{8,64}")
 
 
-class RequestIdMiddleware:
-    """Gives every request an id, returned in X-Request-ID and in error bodies."""
+class RequestContextMiddleware:
+    """Gives every request an id and adds the id and rate-limit headers to the response."""
 
     def __init__(self, app: ASGIApp) -> None:
         self.app = app
@@ -44,13 +49,15 @@ class RequestIdMiddleware:
 
         async def send_with_id(message: Message) -> None:
             if message["type"] == "http.response.start":
-                MutableHeaders(scope=message)["X-Request-ID"] = request_id
+                headers = MutableHeaders(scope=message)
+                headers["X-Request-ID"] = request_id
+                headers.update(scope["state"].get("rate_headers", {}))
             await send(message)
 
         await self.app(scope, receive, send_with_id)
 
 
-def build_service(settings: Settings) -> RagService:
+def build_service(settings: Settings, cache: Cache | None = None) -> RagService:
     client = (
         QdrantClient(url=settings.qdrant_url)
         if settings.qdrant_url
@@ -76,20 +83,33 @@ def build_service(settings: Settings) -> RagService:
         provider,
         top_k=settings.top_k,
         answer_timeout_s=settings.answer_timeout_s,
+        cache=cache,
     )
 
 
-def create_app(settings: Settings | None = None, service: RagService | None = None) -> FastAPI:
+def create_app(
+    settings: Settings | None = None,
+    service: RagService | None = None,
+    redis: Redis | None = None,
+) -> FastAPI:
     config = settings or Settings()
     keys = parse_keys(config)
     if not keys:
         log.warning("no API keys are set, so every /v1 request will be refused")
 
+    if redis is None and config.redis_url:
+        redis = connect(config.redis_url)
+    cache = Cache(redis, config.cache_ttl_s) if redis else None
+    if service is not None:
+        service.cache = cache
+
     @asynccontextmanager
     async def lifespan(app: FastAPI) -> AsyncIterator[None]:
         if service is None:
-            app.state.service = await asyncio.to_thread(build_service, config)
+            app.state.service = await asyncio.to_thread(build_service, config, cache)
         yield
+        if redis is not None:
+            await redis.aclose()
 
     app = FastAPI(
         title="Production RAG API",
@@ -100,9 +120,14 @@ def create_app(settings: Settings | None = None, service: RagService | None = No
     app.state.settings = config
     app.state.keys = keys
     app.state.service = service
+    app.state.limiter = (
+        SlidingWindowLimiter(redis, config.rate_window_s, config.rate_limit_fail_open)
+        if redis
+        else None
+    )
     errors.install(app)
     app.include_router(routes.router)
-    app.add_middleware(RequestIdMiddleware)
+    app.add_middleware(RequestContextMiddleware)
 
     @app.get("/healthz")
     async def healthz() -> dict[str, str]:
@@ -121,6 +146,13 @@ def create_app(settings: Settings | None = None, service: RagService | None = No
         except Exception:
             log.warning("qdrant is not reachable", exc_info=True)
             checks["qdrant"] = False
+        if redis is not None:
+            try:
+                await redis.ping()
+                checks["redis"] = True
+            except RedisError:
+                log.warning("redis is not reachable", exc_info=True)
+                checks["redis"] = False
         if not all(checks.values()):
             down = ", ".join(name for name, ok in checks.items() if not ok)
             raise HTTPException(503, f"Not reachable: {down}")

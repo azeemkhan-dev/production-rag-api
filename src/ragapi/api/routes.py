@@ -4,13 +4,14 @@ from __future__ import annotations
 
 import json
 import logging
+import time
 from collections.abc import AsyncIterator
 from typing import Annotated, Any
 
 from fastapi import APIRouter, Depends, HTTPException, Request, Response
 from fastapi.responses import StreamingResponse
 
-from ragapi.api.auth import authenticate, require_writer
+from ragapi.api.auth import authenticate, rate_limit, require_writer
 from ragapi.api.errors import describe, problem_body
 from ragapi.api.schemas import (
     DocumentOut,
@@ -24,7 +25,8 @@ from ragapi.api.schemas import (
     passages_out,
     query_out,
 )
-from ragapi.service.rag import Answer, RagService
+from ragapi.generation.prompts import PROMPT_VERSION
+from ragapi.service.rag import RagService
 
 log = logging.getLogger("ragapi")
 
@@ -47,7 +49,7 @@ def _event(name: str, data: dict[str, Any]) -> str:
     return f"event: {name}\ndata: {json.dumps(data)}\n\n"
 
 
-@router.post("/query", response_model=QueryResponse)
+@router.post("/query", response_model=QueryResponse, dependencies=[Depends(rate_limit)])
 async def query(body: QueryRequest, request: Request, service: Service) -> Any:
     """Answer a question with citations.
 
@@ -60,17 +62,40 @@ async def query(body: QueryRequest, request: Request, service: Service) -> Any:
             media_type="text/event-stream",
             headers={"Cache-Control": "no-store", "X-Accel-Buffering": "no"},
         )
-    async for piece in service.answer(body.question):
-        if isinstance(piece, Answer):
-            return query_out(piece, titles(service))
+    async for piece in cached_answer(body.question, service):
+        if isinstance(piece, QueryResponse):
+            return piece
     raise RuntimeError("the answer never finished")
+
+
+async def cached_answer(question: str, service: RagService) -> AsyncIterator[str | QueryResponse]:
+    started = time.perf_counter()
+    version = service.version
+    context = (version, PROMPT_VERSION, service.provider.name, str(service.top_k))
+    if service.cache and (stored := await service.cache.get_answer(question, *context)):
+        reply = QueryResponse.model_validate_json(stored)
+        reply.cache = "hit"
+        total = round((time.perf_counter() - started) * 1000, 1)
+        reply.timings_ms = {"search": 0.0, "generate": 0.0, "total": total}
+        yield reply
+        return
+    async for piece in service.answer(question):
+        if isinstance(piece, str):
+            yield piece
+            continue
+        reply = query_out(piece, titles(service), "miss" if service.cache else "off")
+        # If documents changed meanwhile, this answer belongs to neither version.
+        if service.cache and service.version == version:
+            data = reply.model_dump_json().encode()
+            await service.cache.set_answer(data, question, *context)
+        yield reply
 
 
 async def _stream(question: str, request: Request, service: RagService) -> AsyncIterator[str]:
     try:
-        async for piece in service.answer(question):
-            if isinstance(piece, Answer):
-                yield _event("answer", query_out(piece, titles(service)).model_dump())
+        async for piece in cached_answer(question, service):
+            if isinstance(piece, QueryResponse):
+                yield _event("answer", piece.model_dump())
             else:
                 yield _event("delta", {"text": piece})
     except Exception as error:  # the 200 has been sent, so report it inside the stream
@@ -78,7 +103,7 @@ async def _stream(question: str, request: Request, service: RagService) -> Async
         yield _event("error", problem_body(request, *describe(error)))
 
 
-@router.post("/retrieve")
+@router.post("/retrieve", dependencies=[Depends(rate_limit)])
 async def retrieve(body: RetrieveRequest, service: Service) -> RetrieveResponse:
     """Search only. No model is called."""
     hits = await service.search(body.question, body.limit)
@@ -99,7 +124,9 @@ async def get_document(document_id: str, service: Service) -> DocumentText:
     return DocumentText(**document_out(document).model_dump(), text=document.text)
 
 
-@router.post("/documents", status_code=201, dependencies=[Depends(require_writer)])
+@router.post(
+    "/documents", status_code=201, dependencies=[Depends(require_writer), Depends(rate_limit)]
+)
 async def add_document(
     body: DocumentRequest, request: Request, response: Response, service: Service
 ) -> DocumentOut:

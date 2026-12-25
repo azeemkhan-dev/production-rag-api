@@ -2,7 +2,7 @@
 
 from __future__ import annotations
 
-from typing import Annotated
+from typing import Annotated, Literal
 
 from pydantic import BaseModel, ConfigDict, Field, StringConstraints
 
@@ -65,6 +65,7 @@ class QueryResponse(BaseModel):
     answer: str
     citations: list[CitationOut]
     passages: list[PassageOut]
+    cache: Literal["hit", "miss", "off"]
     timings_ms: dict[str, float]
 
 
@@ -97,7 +98,9 @@ def passages_out(
     ]
 
 
-def query_out(answer: Answer, titles: dict[str, str]) -> QueryResponse:
+def query_out(
+    answer: Answer, titles: dict[str, str], cache: Literal["miss", "off"]
+) -> QueryResponse:
     return QueryResponse(
         answered=answer.answered,
         answer=answer.text,
@@ -113,6 +116,7 @@ def query_out(answer: Answer, titles: dict[str, str]) -> QueryResponse:
             for c in answer.citations
         ],
         passages=passages_out(answer.hits, titles, frozenset(c.passage for c in answer.citations)),
+        cache=cache,
         timings_ms=answer.timings_ms,
     )
 

@@ -11,6 +11,7 @@ from dataclasses import dataclass, field
 
 from qdrant_client import QdrantClient
 
+from ragapi.cache.store import Cache
 from ragapi.chunking import Chunker
 from ragapi.data.models import Document
 from ragapi.generation.citations import Citation, resolve
@@ -53,6 +54,7 @@ class RagService:
         mode: Mode = "hybrid",
         top_k: int = 5,
         answer_timeout_s: float = 30.0,
+        cache: Cache | None = None,
     ) -> None:
         self.client = client
         self.embedder = embedder
@@ -61,6 +63,7 @@ class RagService:
         self.mode = mode
         self.top_k = top_k
         self.answer_timeout_s = answer_timeout_s
+        self.cache = cache
         self.store = DocumentStore(client, f"{collection}-documents")
         self.index = HybridIndex(client, embedder, collection)
         # Guards the in-memory index. Embedding happens outside it, so an upload doesn't
@@ -115,7 +118,12 @@ class RagService:
     # --- questions ----------------------------------------------------------------------
 
     async def embed(self, question: str) -> list[float]:
-        return (await asyncio.to_thread(self.embedder.embed_queries, [question]))[0]
+        if self.cache and (known := await self.cache.get_vector(question, self.embedder.name)):
+            return known
+        vector = (await asyncio.to_thread(self.embedder.embed_queries, [question]))[0]
+        if self.cache:
+            await self.cache.set_vector(vector, question, self.embedder.name)
+        return vector
 
     async def search(self, question: str, k: int | None = None) -> list[Hit]:
         vector = await self.embed(question)

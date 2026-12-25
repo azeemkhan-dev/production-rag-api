@@ -28,6 +28,13 @@ class Settings(BaseSettings):
     gemini_model: str = "gemini-3.5-flash-lite"
     gemini_api_key: SecretStr = SecretStr("")
 
+    redis_url: str = ""  # empty: no cache and no rate limit
+    cache_ttl_s: int = 24 * 3600
+    rate_limit: int = 60  # requests per window for each API key
+    demo_rate_limit: int = 20  # the same for each visitor address using the demo key
+    rate_window_s: float = 60.0
+    rate_limit_fail_open: bool = True  # when Redis is down: let requests pass or refuse them
+
     top_k: int = 5
     answer_timeout_s: float = 30.0
     max_document_chars: int = 200_000

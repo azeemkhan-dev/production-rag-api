@@ -7,6 +7,7 @@ from dataclasses import dataclass
 
 from fastapi import HTTPException, Request
 
+from ragapi.limits.limiter import LimiterUnavailable, SlidingWindowLimiter
 from ragapi.settings import Settings
 
 
@@ -52,3 +53,26 @@ def require_writer(request: Request) -> Caller:
     if not caller.can_write:
         raise HTTPException(403, "This key can ask questions but can't change documents.")
     return caller
+
+
+async def rate_limit(request: Request) -> None:
+    limiter: SlidingWindowLimiter | None = request.app.state.limiter
+    if limiter is None:
+        return
+    settings: Settings = request.app.state.settings
+    caller: Caller = request.state.caller
+    name, limit = f"key:{caller.name}", settings.rate_limit
+    if not caller.can_write:
+        # All visitors share the demo key, so count them by address.
+        address = request.client.host if request.client else "unknown"
+        name, limit = f"demo:{address}", settings.demo_rate_limit
+    try:
+        decision = await limiter.check(name, limit)
+    except LimiterUnavailable:
+        raise HTTPException(503, "Rate limits can't be checked right now. Try again.") from None
+    if decision is None:
+        return
+    # RequestContextMiddleware adds these to whatever response goes out.
+    request.state.rate_headers = decision.headers()
+    if not decision.allowed:
+        raise HTTPException(429, f"Too many requests. Try again in {decision.reset_s} seconds.")

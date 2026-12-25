@@ -39,7 +39,7 @@ dev = [
 where = ["src"]
 
 [tool.setuptools.package-data]
-ragapi = ["py.typed"]
+ragapi = ["py.typed", "limits/*.lua"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
