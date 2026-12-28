@@ -5,7 +5,7 @@ from __future__ import annotations
 
 from collections.abc import Sequence
 
-PROMPT_VERSION = "2"
+PROMPT_VERSION = "3"
 NO_ANSWER = "NOT_IN_DOCUMENTS"
 
 SYSTEM = f"""You answer questions using only the numbered passages you are given.

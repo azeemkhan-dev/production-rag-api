@@ -11,6 +11,14 @@ from ragapi.chunking.recursive import sentence_spans
 from ragapi.retrieval.text import tokenize
 
 _MARKER = re.compile(r"\s*\[(\d+(?:\s*,\s*\d+)*)\]")
+# The full stop of a title or an initial, as in "Dr. Ana B. Cole".
+_NOT_AN_END = re.compile(r"\b(?:Dr|Mr|Mrs|Ms|Prof|St|Jr|Sr|Gov|Sen|Rep|Gen|Rev|[A-Z])\.$")
+# "Not just" and "not only" add something, so they don't count.
+_NEGATION = re.compile(
+    r"(?:\b(?:not?|never|none|nobody|nothing|neither|nor|without|cannot)|n['\u2019]t)\b"
+    r"(?!\s+(?:just|only|merely|simply)\b)",
+    re.IGNORECASE,
+)
 
 
 @dataclass(frozen=True)
@@ -23,9 +31,18 @@ class Citation:
     quote: str
 
 
+def _sentences(text: str) -> list[tuple[int, int]]:
+    spans: list[tuple[int, int]] = []
+    for start, end in sentence_spans(text):
+        if spans and _NOT_AN_END.search(text[slice(*spans[-1])]):
+            start = spans.pop()[0]
+        spans.append((start, end))
+    return spans
+
+
 def _best_sentence(claim: str, chunk: Chunk) -> tuple[int, int]:
     wanted = set(tokenize(claim))
-    spans = sentence_spans(chunk.context) or [(0, len(chunk.context))]
+    spans = _sentences(chunk.context) or [(0, len(chunk.context))]
     return max(
         spans,
         key=lambda s: len(wanted & set(tokenize(chunk.context[s[0] : s[1]]))),
@@ -64,25 +81,47 @@ def resolve(text: str, passages: Sequence[Chunk]) -> tuple[str, list[Citation]]:
     return "".join(out).strip(), list(citations.values())
 
 
-def add_missing(text: str, passages: Sequence[Chunk], min_share: float = 0.7) -> str | None:
-    """Add markers to an answer that came without any.
+def _supports(claim: str, wanted: set[str], chunk: Chunk, min_share: float) -> bool:
+    found = set(tokenize(chunk.context))
+    if len(wanted & found) < min_share * len(wanted):
+        return False
+    if any(word not in found for word in wanted if any(c.isdigit() for c in word)):
+        return False
+    # "Paid" and "never paid" share their words, so compare the negation as well.
+    start, end = _best_sentence(claim, chunk)
+    source = chunk.context[start:end]
+    return bool(_NEGATION.search(claim)) == bool(_NEGATION.search(source))
 
-    Models sometimes give a right answer and forget to cite it. Each sentence gets the
-    passage that holds most of its words. If a sentence has no passage with at least
-    `min_share` of them, there is nothing to show as its source, so the result is None.
+
+def add_missing(text: str, passages: Sequence[Chunk], min_share: float = 0.7) -> str | None:
+    """Add a marker to every sentence that came without a valid one.
+
+    Models sometimes give a right answer and forget to cite it. Such a sentence gets the
+    passage that holds most of its words, at least `min_share` of them and every number,
+    if the closest sentence there agrees on whether something did or did not happen. When
+    one sentence has no such passage, the result is None, so nothing unsourced is shown.
+
+    Markers the model wrote itself are kept. This compares words, not meaning.
     """
-    if _MARKER.search(text):
-        return text
-    words = [set(tokenize(p.context)) for p in passages]
+    # Blank the markers without moving anything, so "Text. [1] More" splits after "Text."
+    plain = _MARKER.sub(lambda m: " " * len(m.group()), text)
+    spans = _sentences(plain)
+    cited: set[int] = set()
+    for match in _MARKER.finditer(text):
+        if any(0 < int(n) <= len(passages) for n in match.group(1).split(",")):
+            cited.add(sum(start <= match.start() for start, _ in spans) - 1)
     out: list[str] = []
-    for start, end in sentence_spans(text):
-        sentence = text[start:end].strip()
-        wanted = set(tokenize(sentence))
-        if not wanted or not words:
+    position = 0
+    for number, (start, end) in enumerate(spans):
+        claim = plain[start:end]
+        wanted = set(tokenize(claim)) - {"yes"}
+        if number in cited or not wanted:
+            continue
+        shares = [len(wanted & set(tokenize(p.context))) for p in passages]
+        order = sorted(range(len(passages)), key=lambda i: -shares[i])
+        source = next((i for i in order if _supports(claim, wanted, passages[i], min_share)), None)
+        if source is None:
             return None
-        shares = [len(wanted & found) / len(wanted) for found in words]
-        best = max(range(len(shares)), key=shares.__getitem__)
-        if shares[best] < min_share:
-            return None
-        out.append(f"{sentence} [{best + 1}]")
-    return " ".join(out) or None
+        out.append(f"{text[position:end]} [{source + 1}]")
+        position = end
+    return "".join(out) + text[position:] or None

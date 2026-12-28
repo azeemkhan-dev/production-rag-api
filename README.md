@@ -63,10 +63,16 @@ the model 14% fewer words. Its lead over the other two hybrid setups in recall i
 | Refused, of the unanswerable ones | 10 of 20 | not tested |
 
 The first run got 68 of 80. In 10 of its 11 wrong refusals the model had answered but left out the `[1]`
-marker, and my citation check threw the answer away. Now, when an answer has no markers, each sentence gets the
-passage that contains at least 70% of its words. If one sentence has no such passage, the answer is still
-refused. I found that bug on the 100 questions, so the second column uses questions I hadn't looked at. The
-model left out the markers in 4 of those 25.
+marker, and my citation check threw the answer away. Now a sentence without a marker gets the passage that
+contains at least 70% of its words. If one sentence has no such passage, the answer is still refused. I found
+that bug on the 100 questions, so the second column uses questions I hadn't looked at. The model left out the
+markers in 4 of those 25.
+
+I later made that check stricter, because it only counted shared words: "never paid" could be given a source that
+says "paid". It now also compares numbers and negation, and it covers answers where only some sentences have a
+marker. My first version refused one right answer, because it read "wasn't just" in the source as a denial. With
+that corrected, all 125 answers come out the same from the saved model replies, so the table still holds. These
+questions contain no case that the stricter check should catch; the unit tests do.
 
 The last row looks low because RepLiQA calls a question unanswerable when its own document has no answer, but
 this service searches all 200. Of the 10 questions it did answer, 9 were graded as supported by the passages
@@ -105,7 +111,8 @@ each match. BM25 and `bge-small-en-v1.5` vectors are combined with reciprocal ra
 store; BM25 is rebuilt from it at startup.
 
 **Citations.** Each one gives the quoted sentence and its character position in the document. Numbers that point
-to no passage are removed, and an answer left with no source is replaced with "The documents don't answer this."
+to no passage are removed. A sentence without a source is matched to a passage by its words, numbers and negation,
+and if none fits, the whole answer is replaced with "The documents don't answer this."
 
 **Cache.** Answers are kept for a day under the question, the prompt version, the model and a fingerprint of the
 stored documents. Adding or removing a document changes the fingerprint, so an answer from the old set is never
@@ -170,6 +177,8 @@ To repeat the full evaluation, download `data/repliqa_0-00000-of-00001.parquet` 
 - BM25 and the document texts are held in memory. That is fine for thousands of documents, not for millions.
 - On this data keyword search is already close to perfect, so it can't show how much hybrid search would help on
   questions worded differently from the documents.
+- The citation check compares words, not meaning. "Sales rose sharply in March" could be given a source that says
+  they fell, and a citation the model wrote itself is only checked for pointing to a real passage.
 - The model that grades the answers is the one that wrote them, and I haven't compared its grades with a person's.
 
 ## Credits
