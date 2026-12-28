@@ -22,7 +22,9 @@
 
   header { display: flex; align-items: baseline; justify-content: space-between; gap: 24px; padding: 24px 0 16px; }
   h1 { font: 600 24px/1.2 var(--serif); margin: 0; }
-  .meta { color: var(--soft); font-size: 14px; display: flex; align-items: baseline; gap: 20px; }
+  .meta { color: var(--soft); font-size: 14px; display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 20px; }
+  .author { color: var(--soft); text-decoration: none; }
+  .author:hover { color: var(--ink); text-decoration: underline; }
 
   form { display: flex; border: 1px solid var(--ink); background: var(--sheet); border-radius: 3px; }
   form:focus-within { box-shadow: 0 0 0 2px var(--link); }
@@ -104,7 +106,7 @@
 <div class="wrap">
   <header>
     <h1>Ask the documents</h1>
-    <div class="meta"><a href="https://github.com/azeemkhan-dev/production-rag-api#results">Measured results</a> <button class="plain" id="browse" type="button" aria-expanded="false" aria-controls="docs"></button></div>
+    <div class="meta"><a href="https://github.com/azeemkhan-dev/production-rag-api#results">Measured results</a> <button class="plain" id="browse" type="button" aria-expanded="false" aria-controls="docs"></button> <a class="author" href="mailto:connect.azeemkhan@gmail.com">by Azeem Khan · connect.azeemkhan@gmail.com</a></div>
   </header>
   <ul class="docs" id="docs" hidden></ul>
 
