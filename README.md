@@ -68,9 +68,9 @@ passage that contains at least 70% of its words. If one sentence has no such pas
 refused. I found that bug on the 100 questions, so the second column uses questions I hadn't looked at. The
 model left out the markers in 4 of those 25.
 
-The last row needs an explanation. RepLiQA calls a question unanswerable when its own document has no answer,
-but this service searches all 200. Of the 10 questions it did answer, 9 were graded as supported by the
-passages they cite.
+The last row looks low because RepLiQA calls a question unanswerable when its own document has no answer, but
+this service searches all 200. Of the 10 questions it did answer, 9 were graded as supported by the passages
+they cite.
 
 ### Cache and rate limiter
 
