@@ -72,6 +72,22 @@ The last row needs an explanation. RepLiQA calls a question unanswerable when it
 but this service searches all 200. Of the 10 questions it did answer, 9 were graded as supported by the
 passages they cite.
 
+### Cache and rate limiter
+
+Measured on 28 December 2026 with `scripts/bench.sh`: a MacBook Pro running Docker (x86_64, 8 processors), a real
+Redis, and 8 requests at a time.
+
+| | Requests | Median | 95th percentile | Per second |
+|---|---|---|---|---|
+| Not in the cache | 60 | 182 ms | 265 ms | 41 |
+| In the cache | 300 | 20 ms | 29 ms | 366 |
+
+This run used the built-in provider, which makes no model call. The first row is therefore search and citation
+checking only, and with a real model the cache also saves the time of that call.
+
+For the limiter, 701 requests went to two API servers sharing a limit of 500. Exactly 500 were accepted and 201 got
+a 429. One limiter check takes 0.28 ms at the median and 0.40 ms at the 95th percentile.
+
 ## How it works
 
 ```mermaid

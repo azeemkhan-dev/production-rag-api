@@ -1,0 +1,32 @@
+{
+ "date": "2026-12-28",
+ "machine": "x86_64, 8 processors, Linux in Docker",
+ "cache": {
+  "clients": 8,
+  "cold": {
+   "requests": 60,
+   "p50_ms": 182.09,
+   "p95_ms": 265.28,
+   "per_second": 41.0
+  },
+  "warm": {
+   "requests": 300,
+   "p50_ms": 20.31,
+   "p95_ms": 29.16,
+   "per_second": 365.7
+  }
+ },
+ "limiter": {
+  "servers": 2,
+  "limit": 500,
+  "sent": 701,
+  "accepted": 500,
+  "refused_429": 201,
+  "other": 0
+ },
+ "limiter_check": {
+  "requests": 1000,
+  "p50_ms": 0.28,
+  "p95_ms": 0.4
+ }
+}
